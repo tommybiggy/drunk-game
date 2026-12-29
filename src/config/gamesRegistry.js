@@ -12,9 +12,11 @@ import ScarabocchioHost from '../games/phone/ScarabocchioHost';
 import ScarabocchioPlayer from '../games/phone/ScarabocchioPlayer';
 import BluffHost from '../games/phone/BluffHost';
 import BluffPlayer from '../games/phone/BluffPlayer';
+import LunghezzaOndaHost from '../games/phone/LunghezzaOndaHost';
+import LunghezzaOndaPlayer from '../games/phone/LunghezzaOndaPlayer';
 
 /**
- * Registro Centrale di tutte le 10 sfide di "Al Bancone".
+ * Registro Centrale di tutte le 11 sfide di "Al Bancone" (5 Con Telefono, 5 Dal Vivo, 1 Intermezzo).
  * Usato sia nel menu "Scegli Sfida" dell'Hub partita normale sia nella Modalità Prova (Sandbox).
  */
 
@@ -127,7 +129,7 @@ export const GAMES_REGISTRY = [
   },
 
   // =========================================================================
-  // CON TELEFONO (4) — TUTTE PRONTE!
+  // CON TELEFONO (5) — TUTTE PRONTE!
   // =========================================================================
   {
     id: 'freccette-palloncini',
@@ -184,6 +186,20 @@ export const GAMES_REGISTRY = [
     status: 'ready',
     component: BluffHost,
     playerComponent: BluffPlayer,
+  },
+  {
+    id: 'lunghezza-onda',
+    name: "Lunghezza d'Onda",
+    category: 'phone',
+    badge: 'CON TELEFONO',
+    format: 'Medium + squadra',
+    shortRule: 'Il Medium vede il bersaglio segreto tra due estremi e dà 1 indizio: regolate la lancetta sul quadrante radio!',
+    description:
+      'Barometro vintage stile Wavelength: indovina dove si trova il bersaglio nascosto tra due estremi opposti (+4/+3/+2 pt).',
+    isLongGame: false,
+    status: 'ready',
+    component: LunghezzaOndaHost,
+    playerComponent: LunghezzaOndaPlayer,
   },
 ];
 

@@ -7,7 +7,7 @@
 ## 1. Panoramica & Link Live
 
 - **Nome App:** Al Bancone — Party Game 18+ di Capodanno (Host su PC/Proiettore + Player su Smartphone via QR Code)
-- **Versione / Stato:** **v1.0 Completa** — tutte le 10 prove `ready` (4 Con Telefono, 5 Dal Vivo, 1 Intermezzo Speciale), 539 voci nei database JSON + 16 card starter SVG, motore audio Web Audio API, Regia Automatica 50/50, Schermo Intero e Conto alla Rovescia Mezzanotte.
+- **Versione / Stato:** **v1.0 Completa** — tutte le 11 prove `ready` (5 Con Telefono, 5 Dal Vivo, 1 Intermezzo Speciale), 623 voci nei database JSON + 16 card starter SVG, motore audio Web Audio API, Regia Automatica 50/50, Schermo Intero e Conto alla Rovescia Mezzanotte.
 - **URL Pubblico Vercel:** https://drunk-game-psi.vercel.app
 - **Repository GitHub:** https://github.com/tommybiggy/drunk-game.git (branch `main`)
 - **Stack Tecnologico:** Vite 6 + React 19 + Tailwind CSS 3 + Firebase Realtime Database (`firebase`) + `qrcode.react` + `lucide-react`
@@ -70,7 +70,7 @@
   - `roomService.js` — CRUD stanza, sync real-time (`subscribeToRoom`), podio, punti diretti, penitenze, eventi, manichini, `gameState`/`gameActions` + fallback locale in-tab e cross-tab.
 - **`src/config/`:**
   - `gameRules.js` — Durate, fasi vintage, tabelle podio, matrice penitenze, `rollPenalty`, 8 eventi del barista.
-  - `gamesRegistry.js` — Registro centrale delle 10 prove (metadata, `status`, `component` Host e `playerComponent` Smartphone).
+  - `gamesRegistry.js` — Registro centrale delle 11 prove (metadata, `status`, `component` Host e `playerComponent` Smartphone).
 - **`src/utils/`:**
   - `roomUtils.js` — `normalizeTeams` (unisce `roster` manuale PC + `connectedDevices`, espone `players`, `rosterNames`, `deviceCount`), `normalizePlayers`, `normalizeRosterArray`, `getRealPlayersCount`.
   - `deckManager.js` — Pescaggio casuale senza ripetizioni persistito su `sessionStorage` per tutta la serata (`drawUnique`, `drawMultipleUnique`).
@@ -96,14 +96,14 @@
   - `shared/RankingReview.jsx`, `shared/LiveGamePlayerView.jsx` — Verifica podio con risoluzione manuale pari merito + schermata telefono live.
   - `live/` — `CronometroCieco.jsx`, `MimoRetrobottega.jsx`, `TelepatiaHolySheep.jsx`, `CampoMinato.jsx`, `StimaAssurda.jsx`.
   - `intermezzi/` — `ChiOffreDiPiu.jsx`.
-  - `phone/` — `FreccetteHost.jsx`, `FreccettePlayer.jsx`, `KahootHost.jsx`, `KahootPlayer.jsx`, `ScarabocchioHost.jsx`, `ScarabocchioPlayer.jsx`, `scarabocchioShared.js`, `BluffHost.jsx`, `BluffPlayer.jsx`.
-- **`src/data/` & `src/assets/memes/` (539 voci JSON + 16 card starter SVG):**
-  - `kahoot.json` (**125** domande cultura generale), `mimo.json` (**120** voci brevi visive `{ text, category }`: 42 F1 / 42 F2 / 36 F3), `scarabocchio.json` (**96** frasi disegnabili: 32×3 fasi), `holysheep.json` (**64** spunti), `campominato.json` (**54** categorie ampie), `stima.json` (**62** domande numeriche con `funFact`), `eventi.json` (**18** eventi del barista).
+  - `phone/` — `FreccetteHost.jsx`, `FreccettePlayer.jsx`, `KahootHost.jsx`, `KahootPlayer.jsx`, `ScarabocchioHost.jsx`, `ScarabocchioPlayer.jsx`, `scarabocchioShared.js`, `BluffHost.jsx`, `BluffPlayer.jsx`, `LunghezzaOndaHost.jsx`, `LunghezzaOndaPlayer.jsx`, `WavelengthDial.jsx`.
+- **`src/data/` & `src/assets/memes/` (623 voci JSON + 16 card starter SVG):**
+  - `kahoot.json` (**125** domande cultura generale), `mimo.json` (**120** voci brevi visive `{ text, category }`: 42 F1 / 42 F2 / 36 F3), `scarabocchio.json` (**96** frasi disegnabili: 32×3 fasi), `lunghezzaonda.json` (**84** coppie estremi opposti: 28×3 fasi), `holysheep.json` (**64** spunti), `campominato.json` (**54** categorie ampie), `stima.json` (**62** domande numeriche con `funFact`), `eventi.json` (**18** eventi del barista).
   - `bluffStarterCards.js` + `src/assets/memes/` — Loader automatico `import.meta.glob` per immagini meme 18+ (con >=10 custom usa di default solo quelle + toggle starter) + 16 poster trash SVG.
 
 ---
 
-## 5. Stato dei Minigiochi (10 Prove in `gamesRegistry.js`)
+## 5. Stato dei Minigiochi (11 Prove in `gamesRegistry.js`)
 
 | # | ID Esatto | Nome | Categoria | Stato | Note Tecniche |
 | :- | :-- | :-- | :-- | :-- | :-- |
@@ -117,16 +117,17 @@
 | 8 | `kahoot-infame` | Kahoot Infame (`isLongGame: true`) | `phone` | `ready` | **125 domande** `kahoot.json`, 1° tocco blocca squadra, Anomalie Infami (~50%), 4 Superpoteri, Domanda al Contrario (F2–F3) + SFX |
 | 9 | `scarabocchio-tovagliolo` | Scarabocchio sul Tovagliolo | `phone` | `ready` | Tela tovagliolo 4:3 touch (`touch-action: none`, sync throttled 100ms), **96 frasi** `scarabocchio.json` (`32×3` fasi), 3 Sabotaggi live + SFX + cassetto Sandbox |
 | 10 | `bluff-bancone` | Bluff da Bancone (Meme 18+) | `phone` | `ready` | Loader automatico `src/assets/memes/` (`>=10` custom-only + toggle) + 16 poster trash SVG (`bluffStarterCards.js`), Vero/Bluff, 30s racconto, voto 1/squadra (15s), Gran Reveal + SFX |
+| 11 | `lunghezza-onda` | Lunghezza d'Onda | `phone` | `ready` | Barometro/radio SVG analogico (`WavelengthDial.jsx`) con saracinesca animata e lancetta drag/slider sincronizzata (~80ms), **84 coppie estremi** `lunghezzaonda.json` (`28×3` fasi), sbirciata segreta telefono/PC, `+4/+3/+2/0 pt` + micro-penitenza fuori onda |
 
 ---
 
 ## 6. Changelog Recente
 
+- **2026-12-30** — Aggiunto nuovo minigioco Con Telefono **Lunghezza d'Onda** (`lunghezza-onda`, stile Wavelength): quadrante barometro/radio vintage SVG con saracinesca animata (`WavelengthDial.jsx`), **84 coppie di estremi opposti** in `lunghezzaonda.json` (`28×3` fasi), sync live della lancetta tra telefono e proiettore (~80ms), modalità riserva "Sbircia sul PC" e integrazione completa in Hub, Sandbox e Regia Automatica (totale 11 prove).
 - **2026-12-29** — Rimossa completamente *La Roulette del Barista* (`RouletteBarista.jsx` e `roulette.json`) e ripuliti 4 eventi fisici/lampo da `eventi.json` (18 colpi di scena/regole): `Chi Offre di Più` resta l'unico Intermezzo Speciale, totale 10 prove.
 - **2026-12-29** — Riscritto completamente `src/data/mimo.json` con **120 prove brevi e immediate** (1–4 parole: film famosi, personaggi iconici, azioni da bar e 18+ visivi, `42+42+36`) in formato `{ text, category }` + badge categoria a timbro in `MimoRetrobottega.jsx`.
 - **2026-12-29** — Fix scroll trackpad/rotellina e Fullscreen (`overflow-x: clip`, `:fullscreen { overflow-y: auto }`, rimosso `HostUtilityBar` da PlayerApp, layout Host compattati con `pb-12`), introdotta anagrafica `roster` manuale dal PC (`TeamRosterEditor.jsx`, modalità 1 telefono/squadra con sblocco condiviso *"Passa il telefono a: [Nome]"*) e turni dinamici per giocatori in `CronometroCieco` (scarto medio), `MimoRetrobottega` e `TelepatiaHolySheep`.
 - **2026-12-29** — Configurato Firebase Realtime Database reale (`drunk-game-9e2e0`, `europe-west1`) in `src/firebase/config.js`: Modalità Demo Locale disattivata e sync live multi-dispositivo attiva su PC + smartphone.
-- **2026-12-29 (v1.0 Completa)** — Espansi tutti i database JSON a **559 voci totali** (Kahoot 125, Mimo 96, Scarabocchio 96, Holy Sheep 64, Campo Minato 54, Stima 62, Roulette 40, Eventi Barista 22) con `deckManager` persistito in `sessionStorage`, creato motore audio Web Audio (`soundEngine.js`), Regia Automatica 50/50 (`nightDirector.js`), barra proiettore (Audio/Volume, Schermo Intero, 🥂 Mezzanotte) e polish mobile anti-overscroll.
 
 ---
 
