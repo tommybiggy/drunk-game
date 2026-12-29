@@ -62,18 +62,23 @@ function DistractorIcon({ className = 'w-14 h-14' }) {
 
 /**
  * Genera proceduralmente il contenuto segreto del pacco:
- * saldo netto tra -15 e +30 (~32% probabilità di essere negativo o <= +2).
+ * saldo netto intero tra -10 cl e +15 cl (~33% negativo [-10..-1], ~67% [0..+15]),
+ * con 30–45 oggetti totali tra Boccali (+1) e Teschi (-1) più i distrattori (0 cl).
  */
 function generateMysteryCrate() {
-  const isRiskRoll = Math.random() < 0.32;
-  const netCl = isRiskRoll
-    ? Math.floor(Math.random() * 18) - 15 // -15 .. +2
-    : Math.floor(Math.random() * 28) + 3; // +3 .. +30
+  const isNegative = Math.random() < 0.33;
+  const netCl = isNegative
+    ? -(Math.floor(Math.random() * 10) + 1) // -10 .. -1
+    : Math.floor(Math.random() * 16); // 0 .. +15
 
-  // Garantiamo tanti oggetti sia positivi che negativi così il conteggio è caotico
-  const minPos = Math.max(16, netCl + 10);
-  const positives = minPos + Math.floor(Math.random() * 12);
-  const negatives = positives - netCl;
+  // Totale oggetti utili (Boccali + Teschi) tra 30 e 45, con stessa parità di netCl
+  let totalCount = 30 + Math.floor(Math.random() * 16); // 30..45
+  if (Math.abs(totalCount - netCl) % 2 !== 0) {
+    totalCount = totalCount < 45 ? totalCount + 1 : totalCount - 1;
+  }
+
+  const positives = (totalCount + netCl) / 2;
+  const negatives = (totalCount - netCl) / 2;
   const distractors = 14 + Math.floor(Math.random() * 6); // 14..19
 
   const items = [];

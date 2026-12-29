@@ -112,7 +112,7 @@
 | 3 | `telepatia-holy-sheep` | Telepatia da Sbronzi (Holy Sheep) | `live` | `ready` | 2 round/squadra, suggerisce a schermo la `Coppia: [Nome 1] & [Nome 2]` ruotata dal roster, **64 spunti** `holysheep.json`, gettoni `+3/+2/+1/0 pt` |
 | 4 | `campo-minato` | Campo Minato al Bancone | `live` | `ready` | 3 round (+ spareggio), **54 categorie** `campominato.json`, timer opzionale 10s, pannello Mina Esplosa + SFX esplosione |
 | 5 | `stima-assurda` | Stima Assurda | `live` | `ready` | 5 domande da **62 voci** `stima.json`, reveal animato + `funFact` + SFX |
-| 6 | `chi-offre-di-piu` | Chi Offre di Più | `intermezzo` | `ready` | Unico Intermezzo Speciale: Canvas 18s procedurale (`-15..+30 cl`, ~32% rischio negativo), asta live, SFX reveal/buzzer, `onCompleteDirectPoints` |
+| 6 | `chi-offre-di-piu` | Chi Offre di Più | `intermezzo` | `ready` | Unico Intermezzo Speciale: Canvas 18s procedurale (`-10..+15 cl`, ~33% negativo, 30–45 oggetti + distrattori), asta live, SFX reveal/buzzer, `onCompleteDirectPoints` |
 | 7 | `freccette-palloncini` | Freccette con Palloncini | `phone` | `ready` | Bersaglio Canvas 60fps, mira X→Y anti-doppio-click (`turnStepId`), 5 palloncini Rossi/Neri + SFX lancio/scoppio, Pass Bevuta, 1/3 giri Sandbox |
 | 8 | `kahoot-infame` | Kahoot Infame (`isLongGame: true`) | `phone` | `ready` | **125 domande** `kahoot.json`, 1° tocco blocca squadra, Anomalie Infami (~50%), 4 Superpoteri, Domanda al Contrario (F2–F3) + SFX |
 | 9 | `scarabocchio-tovagliolo` | Scarabocchio sul Tovagliolo | `phone` | `ready` | Tela tovagliolo 4:3 touch (`touch-action: none`, sync throttled 100ms), **96 frasi** `scarabocchio.json` (`32×3` fasi), 3 Sabotaggi live + SFX + cassetto Sandbox |
@@ -123,11 +123,11 @@
 
 ## 6. Changelog Recente
 
+- **2026-12-30** — Ribilanciato *Chi Offre di Più* (`ChiOffreDiPiu.jsx`): saldo netto del pacco misterioso sempre in `[-10 cl, +15 cl]` (~33% negativo, 30–45 oggetti tra boccali e teschi + distrattori).
 - **2026-12-30** — Aggiunto nuovo minigioco Con Telefono **Lunghezza d'Onda** (`lunghezza-onda`, stile Wavelength): quadrante barometro/radio vintage SVG con saracinesca animata (`WavelengthDial.jsx`), **84 coppie di estremi opposti** in `lunghezzaonda.json` (`28×3` fasi), sync live della lancetta tra telefono e proiettore (~80ms), modalità riserva "Sbircia sul PC" e integrazione completa in Hub, Sandbox e Regia Automatica (totale 11 prove).
 - **2026-12-29** — Rimossa completamente *La Roulette del Barista* (`RouletteBarista.jsx` e `roulette.json`) e ripuliti 4 eventi fisici/lampo da `eventi.json` (18 colpi di scena/regole): `Chi Offre di Più` resta l'unico Intermezzo Speciale, totale 10 prove.
 - **2026-12-29** — Riscritto completamente `src/data/mimo.json` con **120 prove brevi e immediate** (1–4 parole: film famosi, personaggi iconici, azioni da bar e 18+ visivi, `42+42+36`) in formato `{ text, category }` + badge categoria a timbro in `MimoRetrobottega.jsx`.
 - **2026-12-29** — Fix scroll trackpad/rotellina e Fullscreen (`overflow-x: clip`, `:fullscreen { overflow-y: auto }`, rimosso `HostUtilityBar` da PlayerApp, layout Host compattati con `pb-12`), introdotta anagrafica `roster` manuale dal PC (`TeamRosterEditor.jsx`, modalità 1 telefono/squadra con sblocco condiviso *"Passa il telefono a: [Nome]"*) e turni dinamici per giocatori in `CronometroCieco` (scarto medio), `MimoRetrobottega` e `TelepatiaHolySheep`.
-- **2026-12-29** — Configurato Firebase Realtime Database reale (`drunk-game-9e2e0`, `europe-west1`) in `src/firebase/config.js`: Modalità Demo Locale disattivata e sync live multi-dispositivo attiva su PC + smartphone.
 
 ---
 
