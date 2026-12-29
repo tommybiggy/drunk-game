@@ -15,6 +15,7 @@ import {
 import kahootData from '../../data/kahoot.json';
 import { drawMultipleUnique } from '../../utils/deckManager';
 import { setGameState, submitGameAction } from '../../firebase/roomService';
+import { playUrgentTick, playBuzzer, playReveal, playSabotage } from '../../utils/soundEngine';
 import RankingReview from '../shared/RankingReview';
 
 const QUESTION_SECONDS = 20;
@@ -241,6 +242,7 @@ export default function KahootHost({
 
     // Se c'è una TASSA AL BANCONE attiva, mostra prima l'avviso bevuta!
     if (effectsObj.taxedTeams.length > 0) {
+      playSabotage();
       setStage('tax_alert');
       await pushState({
         qIndex: targetIdx,
@@ -438,6 +440,11 @@ export default function KahootHost({
     setInventories(nextInv);
     setRevealData(summaryObj);
     setStage('reveal');
+    if (anomalyFinders.length > 0) {
+      playSabotage();
+    } else {
+      playReveal();
+    }
 
     await pushState({
       qIndex,
@@ -467,8 +474,12 @@ export default function KahootHost({
   useEffect(() => {
     if (stage !== 'question') return undefined;
     if (allTeamsAnswered || secondsLeft <= 0) {
+      if (secondsLeft <= 0 && !allTeamsAnswered) playBuzzer();
       closeAndRevealQuestion();
       return undefined;
+    }
+    if (secondsLeft <= 5) {
+      playUrgentTick();
     }
     const id = setTimeout(() => setSecondsLeft((s) => s - 1), 1000);
     return () => clearTimeout(id);

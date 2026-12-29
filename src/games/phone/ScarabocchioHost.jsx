@@ -17,6 +17,7 @@ import {
 import scarabocchioData from '../../data/scarabocchio.json';
 import { drawUnique } from '../../utils/deckManager';
 import { setGameState, patchGameState, submitGameAction } from '../../firebase/roomService';
+import { playUrgentTick, playBuzzer, playReveal, playSabotage } from '../../utils/soundEngine';
 import RankingReview from '../shared/RankingReview';
 import {
   TURN_SECONDS,
@@ -76,6 +77,7 @@ export default function ScarabocchioHost({
   const processedSabKeysRef = useRef(new Set());
   const turnFinishedRef = useRef(false);
   const dummyTimersRef = useRef([]);
+  const lastUrgentSecRef = useRef(-1);
 
   const currentTeam = teams[teamIdx] || teams[0];
   const currentRealPlayers = (currentTeam?.players || []).filter((p) => !p.isDummy);
@@ -226,6 +228,11 @@ export default function ScarabocchioHost({
     frozenStrokesRef.current = null;
     setLastTurnResult(resultObj);
     setStage('turn_result');
+    if (guessed) {
+      playReveal();
+    } else {
+      playBuzzer();
+    }
 
     await setGameState(roomCode, {
       gameId: 'scarabocchio-tovagliolo',
@@ -256,6 +263,10 @@ export default function ScarabocchioHost({
       setNowTick(now);
       const rem = Math.max(0, Math.ceil((timerEndsAt - now) / 1000));
       setSecondsLeft(rem);
+      if (rem > 0 && rem <= 5 && rem !== lastUrgentSecRef.current) {
+        lastUrgentSecRef.current = rem;
+        playUrgentTick();
+      }
       if (rem <= 0 && !turnFinishedRef.current) {
         finishTurn(false);
       }
@@ -302,6 +313,7 @@ export default function ScarabocchioHost({
     setSabotageCooldownUntil(cooldownUntil);
     setUsedSabotageTeams(nextUsed);
     setNowTick(now);
+    playSabotage();
 
     await patchGameState(roomCode, {
       activeSabotage: sabObj,

@@ -689,17 +689,24 @@ export function getUploadedMemeCards() {
     .filter(Boolean);
 }
 
+export const CUSTOM_ONLY_THRESHOLD = 10;
+
 /**
  * Costruisce il mazzo attivo per Bluff da Bancone:
- * - Se `src/assets/memes/` contiene immagini: usa quelle (e opzionalmente mescola le starter).
- * - Se `src/assets/memes/` è vuota: usa automaticamente le 16 card starter SVG integrate.
+ * - Se ci sono almeno 10 immagini custom in `src/assets/memes/`: usa di default solo quelle
+ *   (con opzione `includeStartersWithUploads` per mescolare anche le 16 card starter).
+ * - Se ci sono 1..9 immagini custom: le mescola automaticamente con le 16 card starter.
+ * - Se la cartella è vuota: usa le 16 card starter SVG integrate.
  */
 export function getBluffDeck({ includeStartersWithUploads = false } = {}) {
   const uploaded = getUploadedMemeCards();
-  if (uploaded.length > 0) {
+  if (uploaded.length >= CUSTOM_ONLY_THRESHOLD) {
     return includeStartersWithUploads
       ? [...uploaded, ...BLUFF_STARTER_CARDS]
       : uploaded;
+  }
+  if (uploaded.length > 0) {
+    return [...uploaded, ...BLUFF_STARTER_CARDS];
   }
   return BLUFF_STARTER_CARDS;
 }

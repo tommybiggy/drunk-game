@@ -29,7 +29,10 @@ import {
   triggerTestPenalty,
 } from './firebase/roomService';
 import FirebaseBanner from './components/common/FirebaseBanner';
+import HostUtilityBar from './components/host/HostUtilityBar';
+import MidnightOverlay from './components/host/MidnightOverlay';
 import HomeScreen from './components/host/HomeScreen';
+import { playClick, playBeerPour, playReveal } from './utils/soundEngine';
 import Lobby from './components/host/Lobby';
 import DevicesModal from './components/host/DevicesModal';
 import MainBarHub from './components/host/MainBarHub';
@@ -74,7 +77,20 @@ function HostApp() {
   const [initializing, setInitializing] = useState(true);
   const [showDevicesLobby, setShowDevicesLobby] = useState(false);
   const [showDevicesModal, setShowDevicesModal] = useState(false);
+  const [showMidnightOverlay, setShowMidnightOverlay] = useState(false);
   const [actionError, setActionError] = useState('');
+
+  // Suono meccanico/legno discreto su click dei bottoni principali dell'Host
+  useEffect(() => {
+    const onGlobalClick = (e) => {
+      const btn = e.target?.closest?.('button.btn-print');
+      if (btn && !btn.disabled) {
+        playClick();
+      }
+    };
+    document.addEventListener('click', onGlobalClick, true);
+    return () => document.removeEventListener('click', onGlobalClick, true);
+  }, []);
 
   const runSafe = async (fn) => {
     try {
@@ -187,6 +203,7 @@ function HostApp() {
       className="min-h-screen pub-chalkboard transition-colors duration-500"
       style={getPhaseCssVars(activePhase)}
     >
+      <HostUtilityBar onOpenMidnight={() => setShowMidnightOverlay(true)} />
       <FirebaseBanner />
 
       {/* Avviso errore diagnostico (mai blocchi silenziosi) */}
@@ -255,13 +272,25 @@ function HostApp() {
         /* HUB PARTITA VERA */
         <MainBarHub
           room={room}
-          onSimulatePodium={(payload) => runSafe(() => applyPodiumResult(room.code, payload))}
+          onSimulatePodium={(payload) =>
+            runSafe(async () => {
+              const res = await applyPodiumResult(room.code, payload);
+              playBeerPour();
+              return res;
+            })
+          }
           onClearPenalties={() => runSafe(() => clearActivePenalties(room.code))}
-          onTriggerEvent={(eventObj) => runSafe(() => triggerBaristaEvent(room.code, eventObj))}
+          onTriggerEvent={(eventObj) =>
+            runSafe(async () => {
+              const res = await triggerBaristaEvent(room.code, eventObj);
+              playReveal();
+              return res;
+            })
+          }
           onApplyEventEffect={() => runSafe(() => applyBaristaEventEffect(room.code))}
           onClearEvent={() => runSafe(() => clearActiveEvent(room.code))}
           onLaunchGame={(game) =>
-            runSafe(() => launchMinigame(room.code, game.id, game.name))
+            runSafe(() => launchMinigame(room.code, game.id, game.name, game.category))
           }
           onOpenDevicesModal={() => setShowDevicesModal(true)}
           onExitHome={() => runSafe(() => returnToHomeStatus(room.code))}
@@ -273,9 +302,15 @@ function HostApp() {
           onAddDummyTeam={() => runSafe(() => addDummyTeam(room.code))}
           onRemoveDummyTeams={() => runSafe(() => removeDummyTeams(room.code))}
           onLaunchGame={(game) =>
-            runSafe(() => launchMinigame(room.code, game.id, game.name))
+            runSafe(() => launchMinigame(room.code, game.id, game.name, game.category))
           }
-          onTriggerEvent={(eventObj) => runSafe(() => triggerBaristaEvent(room.code, eventObj))}
+          onTriggerEvent={(eventObj) =>
+            runSafe(async () => {
+              const res = await triggerBaristaEvent(room.code, eventObj);
+              playReveal();
+              return res;
+            })
+          }
           onApplyEventEffect={() => runSafe(() => applyBaristaEventEffect(room.code))}
           onClearEvent={() => runSafe(() => clearActiveEvent(room.code))}
           onTestPenalty={(phaseId) => runSafe(() => triggerTestPenalty(room.code, phaseId))}
@@ -287,8 +322,20 @@ function HostApp() {
         <GameRouter
           mode="host"
           room={room}
-          onApplyRanking={(payload) => runSafe(() => applyPodiumResult(room.code, payload))}
-          onApplyDirectPoints={(payload) => runSafe(() => applyDirectPoints(room.code, payload))}
+          onApplyRanking={(payload) =>
+            runSafe(async () => {
+              const res = await applyPodiumResult(room.code, payload);
+              playBeerPour();
+              return res;
+            })
+          }
+          onApplyDirectPoints={(payload) =>
+            runSafe(async () => {
+              const res = await applyDirectPoints(room.code, payload);
+              playBeerPour();
+              return res;
+            })
+          }
           onOpenDevicesModal={() => setShowDevicesModal(true)}
           onExitGame={() => runSafe(() => returnToHub(room.code))}
         />
@@ -318,6 +365,11 @@ function HostApp() {
           onAddDummyTeam={() => runSafe(() => addDummyTeam(room.code))}
           onRemoveDummyTeams={() => runSafe(() => removeDummyTeams(room.code))}
         />
+      )}
+
+      {/* OVERLAY NON DISTRUTTIVO "CONTO ALLA ROVESCIA MEZZANOTTE" */}
+      {showMidnightOverlay && (
+        <MidnightOverlay onClose={() => setShowMidnightOverlay(false)} />
       )}
     </div>
   );
@@ -439,6 +491,7 @@ function PlayerApp({ roomCode }) {
       className="min-h-screen pub-chalkboard transition-colors duration-500"
       style={getPhaseCssVars(activePhase)}
     >
+      <HostUtilityBar onOpenMidnight={() => setShowMidnightOverlay(true)} />
       <FirebaseBanner />
 
       {!session || !room ? (

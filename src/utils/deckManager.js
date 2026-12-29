@@ -1,10 +1,45 @@
 /**
  * Gestore di pescaggio casuale senza ripetizioni nella sessione corrente.
- * Mantiene in memoria gli indici già estratti per ciascun mazzo (`deckId`)
- * e rimescola automaticamente solo quando tutte le voci sono state usate.
+ * Mantiene gli indici già estratti per ciascun mazzo (`deckId`) sia in memoria
+ * sia in `sessionStorage` così nulla si ripete durante tutta la serata
+ * (anche in caso di ricaricamento accidentale del browser!).
  */
 
+const STORAGE_KEY = 'al_bancone_used_decks_v1';
 const usedIndicesByDeck = new Map();
+
+function hydrateFromSession() {
+  if (typeof window === 'undefined') return;
+  try {
+    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object') {
+      Object.entries(parsed).forEach(([deckId, arr]) => {
+        if (Array.isArray(arr)) {
+          usedIndicesByDeck.set(deckId, new Set(arr));
+        }
+      });
+    }
+  } catch {
+    // Fallback silenzioso in memoria
+  }
+}
+
+function persistToSession() {
+  if (typeof window === 'undefined') return;
+  try {
+    const serialized = {};
+    usedIndicesByDeck.forEach((setVal, deckId) => {
+      serialized[deckId] = Array.from(setVal);
+    });
+    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(serialized));
+  } catch {
+    // Ignora errori quota/private mode
+  }
+}
+
+hydrateFromSession();
 
 function shuffleArray(arr) {
   const copy = [...arr];
@@ -35,6 +70,7 @@ export function drawUnique(deckId, items = []) {
   const pickedIdx =
     availableIndices[Math.floor(Math.random() * availableIndices.length)];
   used.add(pickedIdx);
+  persistToSession();
   return items[pickedIdx];
 }
 
@@ -70,4 +106,5 @@ export function resetDeck(deckId = null) {
   } else {
     usedIndicesByDeck.clear();
   }
+  persistToSession();
 }

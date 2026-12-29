@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Beer,
   Trophy,
@@ -9,10 +9,12 @@ import {
   X,
   Zap,
   Home,
+  Dices,
 } from 'lucide-react';
 import { getPhaseFromProgress, drawRandomBaristaEvent } from '../../config/gameRules';
 import { GAME_CATEGORIES, getGamesByCategory } from '../../config/gamesRegistry';
 import { normalizeTeams, getRealPlayersCount } from '../../utils/roomUtils';
+import { pickRecommendedNextAction } from '../../utils/nightDirector';
 import BeerPint from './BeerPint';
 import PenaltyModal from './PenaltyModal';
 import EventModal from './EventModal';
@@ -48,6 +50,32 @@ export default function MainBarHub({
   const handleDrawBaristaEvent = () => {
     const picked = drawRandomBaristaEvent(room.lastEventId);
     onTriggerEvent(picked);
+  };
+
+  const playCounts = room?.gamePlayCounts || {};
+
+  // Calcola la prossima sfida consigliata dalla Regia Automatica
+  const recommendation = useMemo(
+    () => pickRecommendedNextAction(room),
+    [
+      room.roundCount,
+      room.lastMainCategory,
+      room.mainRoundsSinceSpecial,
+      room.nextSpecialDueIn,
+      room.lastSpecialKind,
+      JSON.stringify(playCounts),
+    ]
+  );
+
+  const handleLaunchRecommended = () => {
+    if (!recommendation) return;
+    if (recommendation.kind === 'event') {
+      handleDrawBaristaEvent();
+      return;
+    }
+    if (recommendation.game) {
+      onLaunchGame(recommendation.game);
+    }
   };
 
   return (
@@ -210,21 +238,42 @@ export default function MainBarHub({
 
       {/* Console del Barista */}
       <footer className="mt-6 pt-4 border-t-2 border-[#d4c5a3]/30 flex flex-wrap items-center justify-between gap-3">
-        <div className="relative">
+        <div className="flex flex-wrap items-center gap-3">
+          {/* Regia Automatica: 🎲 PROSSIMA SFIDA CONSIGLIATA */}
           <button
             type="button"
-            onClick={() => setShowGameMenu((v) => !v)}
-            className="btn-print px-6 py-3.5 rounded-xl bg-[#d97706] hover:bg-[#c56a05] text-[#1a1714] text-2xl font-bold inline-flex items-center gap-2.5"
+            onClick={handleLaunchRecommended}
+            className="btn-print px-5 py-3 rounded-xl bg-[#2f6f46] hover:bg-[#255938] text-[#f3e9d2] inline-flex items-center gap-3 text-left"
+            title={recommendation?.reason}
           >
-            <Gamepad2 className="w-6 h-6" />
-            SCEGLI SFIDA
-            <ChevronDown
-              className={`w-5 h-5 transition-transform ${showGameMenu ? 'rotate-180' : ''}`}
-            />
+            <Dices className="w-7 h-7 text-[#fbbf24] shrink-0" />
+            <div>
+              <div className="font-pub-label font-bold text-lg sm:text-xl leading-none tracking-wider">
+                🎲 PROSSIMA SFIDA CONSIGLIATA
+              </div>
+              <div className="font-pub-mono text-[10px] text-[#f3e9d2]/90 mt-1">
+                {recommendation?.kind === 'event'
+                  ? 'Evento Casuale del Barista (Slot Speciale)'
+                  : `${recommendation?.game?.name} • ${recommendation?.slotLabel}`}
+              </div>
+            </div>
           </button>
 
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setShowGameMenu((v) => !v)}
+              className="btn-print px-6 py-3.5 rounded-xl bg-[#d97706] hover:bg-[#c56a05] text-[#1a1714] text-xl sm:text-2xl font-bold inline-flex items-center gap-2.5"
+            >
+              <Gamepad2 className="w-6 h-6" />
+              SCEGLI SFIDA
+              <ChevronDown
+                className={`w-5 h-5 transition-transform ${showGameMenu ? 'rotate-180' : ''}`}
+              />
+            </button>
+
           {showGameMenu && (
-            <div className="absolute bottom-full left-0 mb-3 w-[340px] sm:w-[440px] max-h-[70vh] overflow-y-auto paper-card rounded-2xl p-4 z-40">
+            <div className="absolute bottom-full left-0 mb-3 w-[340px] sm:w-[460px] max-h-[70vh] overflow-y-auto paper-card rounded-2xl p-4 z-40">
               <div className="flex items-center justify-between pb-2.5 mb-3 border-b-2 border-dashed border-[#1a1714]/25">
                 <span className="font-pub-title font-black text-xl text-[#1a1714]">
                   Menu delle 11 Sfide
@@ -247,36 +296,46 @@ export default function MainBarHub({
                         {cat.title} ({games.length})
                       </div>
                       <div className="space-y-1.5">
-                        {games.map((game) => (
-                          <button
-                            key={game.id}
-                            type="button"
-                            onClick={() => {
-                              setShowGameMenu(false);
-                              onLaunchGame(game);
-                            }}
-                            className="w-full text-left p-2.5 rounded-lg bg-[#ebe0c5] hover:bg-[#d97706]/25 border-2 border-[#1a1714] transition flex items-start justify-between gap-2"
-                          >
-                            <div>
-                              <div className="font-pub-title font-bold text-base text-[#1a1714] leading-tight">
-                                {game.name}
-                              </div>
-                              <div className="font-pub-mono text-[10px] text-[#1a1714]/70 mt-0.5">
-                                {game.format}
-                                {game.isLongGame ? ' • SFIDA LUNGA' : ''}
-                              </div>
-                            </div>
-                            <span
-                              className={`font-pub-mono text-[10px] font-bold uppercase px-1.5 py-0.5 rounded shrink-0 ${
-                                game.status === 'ready'
-                                  ? 'bg-[#2f6f46] text-[#f3e9d2]'
-                                  : 'bg-[#1a1714] text-[#f3e9d2]'
-                              }`}
+                        {games.map((game) => {
+                          const timesPlayed = Number(playCounts[game.id] || 0);
+                          return (
+                            <button
+                              key={game.id}
+                              type="button"
+                              onClick={() => {
+                                setShowGameMenu(false);
+                                onLaunchGame(game);
+                              }}
+                              className="w-full text-left p-2.5 rounded-lg bg-[#ebe0c5] hover:bg-[#d97706]/25 border-2 border-[#1a1714] transition flex items-start justify-between gap-2"
                             >
-                              {game.status === 'ready' ? 'GIOCA' : 'IN SVILUPPO'}
-                            </span>
-                          </button>
-                        ))}
+                              <div>
+                                <div className="font-pub-title font-bold text-base text-[#1a1714] leading-tight">
+                                  {game.name}
+                                </div>
+                                <div className="font-pub-mono text-[10px] text-[#1a1714]/70 mt-0.5">
+                                  {game.format}
+                                  {game.isLongGame ? ' • SFIDA LUNGA' : ''}
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                {timesPlayed > 0 && (
+                                  <span className="font-pub-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#f3e9d2] text-[#7c5a37] border border-[#1a1714]/40">
+                                    {timesPlayed}x
+                                  </span>
+                                )}
+                                <span
+                                  className={`font-pub-mono text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${
+                                    game.status === 'ready'
+                                      ? 'bg-[#2f6f46] text-[#f3e9d2]'
+                                      : 'bg-[#1a1714] text-[#f3e9d2]'
+                                  }`}
+                                >
+                                  {game.status === 'ready' ? 'GIOCA' : 'IN SVILUPPO'}
+                                </span>
+                              </div>
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
                   );
@@ -284,6 +343,7 @@ export default function MainBarHub({
               </div>
             </div>
           )}
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">

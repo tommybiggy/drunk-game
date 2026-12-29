@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   XCircle,
 } from 'lucide-react';
+import { playReveal, playBuzzer } from '../../utils/soundEngine';
 
 const ANIMATION_DURATION_MS = 18000;
 
@@ -516,7 +517,11 @@ export default function ChiOffreDiPiu({
             <button
               type="button"
               disabled={!selectedWinnerId}
-              onClick={() => setStage('opened')}
+              onClick={() => {
+                if (crate.netCl < 0) playBuzzer();
+                else playReveal();
+                setStage('opened');
+              }}
               className="btn-print px-10 py-5 rounded-xl bg-[#d97706] hover:bg-[#c56a05] disabled:opacity-45 text-[#1a1714] text-3xl font-bold inline-flex items-center gap-3"
             >
               <Package className="w-8 h-8" />

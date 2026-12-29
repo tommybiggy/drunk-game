@@ -13,6 +13,8 @@ import {
   X,
 } from 'lucide-react';
 
+import { playBeerPour } from '../../utils/soundEngine';
+
 const ICON_MAP = {
   Beer,
   Ban,
@@ -22,6 +24,7 @@ const ICON_MAP = {
   Hand,
   Sparkles,
   Eye,
+  Zap,
 };
 
 export default function EventModal({ event, onApplyEffect, onClose }) {
@@ -83,7 +86,10 @@ export default function EventModal({ event, onApplyEffect, onClose }) {
             <button
               type="button"
               disabled={event.applied}
-              onClick={onApplyEffect}
+              onClick={() => {
+                playBeerPour();
+                onApplyEffect();
+              }}
               className={`w-full sm:w-auto btn-print px-6 py-3.5 rounded-xl text-base font-bold inline-flex items-center justify-center gap-2 ${
                 event.applied
                   ? 'bg-[#2f6f46] text-[#f3e9d2] cursor-default'

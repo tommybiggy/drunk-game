@@ -72,7 +72,7 @@
     "funFact": "Le ricerche internazionali indicano una mediana tra 5,4 e 6 minuti — molto meno di quanto ci si vanti al bar!"
   },
   {
-    "question": "Quante persone in media si scambiano un bacio a mezzanotte a Times Square a Capodanno (folla totale in migliaia)?",
+    "question": "Quante persone in media si ritrovano a Times Square la notte di Capodanno (in migliaia)?",
     "answer": 1000,
     "unit": "migliaia (1M)",
     "funFact": "Circa 1 milione di persone resta in piedi al gelo per ore, spesso senza nemmeno accesso ai bagni."
@@ -80,7 +80,7 @@
   {
     "question": "Qual è il prezzo record in migliaia di euro pagato all'asta per una singola bottiglia di whisky Macallan 1926?",
     "answer": 2500,
-    "unit": "mila euro (2,5M€)",
+    "unit": "mila euro",
     "funFact": "Venduta da Sotheby's per circa 2,5 milioni di euro: circa 100.000 euro a sorso!"
   },
   {
@@ -90,7 +90,7 @@
     "funFact": "Servono circa 600–800 chicchi, ovvero poco più di un chilo d'uva pigiata."
   },
   {
-    "question": "Qual è la percentuale di italiani che dichiara di aver mentito almeno una volta sull'età o sulle proprie conquiste?",
+    "question": "Qual è la percentuale di italiani che dichiara di aver mentito almeno una volta sulle proprie conquiste amorose?",
     "answer": 64,
     "unit": "%",
     "funFact": "E il restante 36% probabilmente sta mentendo proprio adesso!"
@@ -117,7 +117,7 @@
     "question": "Quanti litri d'acqua servono in media per produrre 1 singolo litro di birra in un birrificio?",
     "answer": 4,
     "unit": "litri",
-    "funFact": "Nei birrifici moderni servono tra 3,5 e 5 litri d'acqua tra processo di cottura, raffreddamento e lavaggio."
+    "funFact": "Nei birrifici moderni servono tra 3,5 e 5 litri d'acqua tra cottura, raffreddamento e lavaggio."
   },
   {
     "question": "Quanti minuti impiega in media l'alcol ad arrivare al cervello dal primo sorso a stomaco vuoto?",
@@ -141,12 +141,234 @@
     "question": "Quanti gradi Celsius ha la temperatura ideale di servizio di una birra Lager chiara?",
     "answer": 4,
     "unit": "°C",
-    "funFact": "Tra i 3 e i 5 °C esalta la freschezza; le birre scure o artigianali corpose si servono invece più calde (8–12 °C)."
+    "funFact": "Tra i 3 e i 5 °C esalta la freschezza; le birre scure o artigianali corpose si servono più calde (8–12 °C)."
   },
   {
     "question": "Quanti milioni di bottiglie di spumante italiano vengono stappate nel mondo durante le festività di Capodanno?",
     "answer": 350,
     "unit": "milioni",
     "funFact": "Tra Prosecco, Franciacorta, Asti e TrentoDOC l'Italia guida i brindisi mondiali!"
+  },
+  {
+    "question": "Quanti giorni all'anno dura in media l'intera vita lavorativa passata a guardare lo smartphone in una vita (in anni)?",
+    "answer": 9,
+    "unit": "anni",
+    "funFact": "Con una media di 3,5–4 ore al giorno, una persona trascorre circa 9 anni della propria vita davanti allo schermo del telefono."
+  },
+  {
+    "question": "Quante pizze vengono sfornate ogni singolo giorno in tutta Italia (in milioni)?",
+    "answer": 8,
+    "unit": "milioni/giorno",
+    "funFact": "Circa 8 milioni di pizze al giorno, ovvero quasi 3 miliardi all'anno!"
+  },
+  {
+    "question": "Qual è il record mondiale di tazzine di caffè espresso preparate da un solo barista in 1 ora?",
+    "answer": 700,
+    "unit": "caffè",
+    "funFact": "Oltre 11 caffè al minuto senza sosta: praticamente un motore a vapore umano!"
+  },
+  {
+    "question": "Quanti muscoli facciali si attivano circa durante un bacio appassionato?",
+    "answer": 34,
+    "unit": "muscoli",
+    "funFact": "Oltre ai 34 muscoli del viso si attivano anche decine di muscoli posturali: un vero allenamento da divano!"
+  },
+  {
+    "question": "Quante volte in media una persona sblocca il proprio smartphone in una giornata?",
+    "answer": 110,
+    "unit": "volte/giorno",
+    "funFact": "Circa una volta ogni 9 minuti da svegli — figuriamoci quando aspetti la risposta di chi ti piace!"
+  },
+  {
+    "question": "Quanti gradini bisogna salire per arrivare in cima alla Torre Eiffel a piedi fino al secondo piano?",
+    "answer": 674,
+    "unit": "gradini",
+    "funFact": "Fino alla cima assoluta sono ben 1.665 gradini, ma al pubblico è aperto a piedi solo il tratto fino al 2° piano."
+  },
+  {
+    "question": "Quanti minuti dura il film 'Titanic' di James Cameron?",
+    "answer": 195,
+    "unit": "minuti",
+    "funFact": "3 ore e 15 minuti: più o meno il tempo esatto impiegato dal vero Titanic per affondare dopo l'urto con l'iceberg."
+  },
+  {
+    "question": "Quanti chilometri è lunga approssimativamente la costa italiana (isole comprese)?",
+    "answer": 7900,
+    "unit": "km",
+    "funFact": "Quasi 8.000 km di coste: quasi la distanza in linea d'aria tra Roma e New York!"
+  },
+  {
+    "question": "Quante calorie si consumano circa durante un'ora di risate di pancia al bar?",
+    "answer": 120,
+    "unit": "kcal",
+    "funFact": "Ridere davvero fa lavorare addominali e diaframma quasi come una camminata blanda."
+  },
+  {
+    "question": "Quante bottiglie di Coca-Cola (o bevande del gruppo) si stima vengano consumate nel mondo OGNI SECONDO?",
+    "answer": 22000,
+    "unit": "bevande/sec",
+    "funFact": "Circa 1,9 miliardi di porzioni al giorno in oltre 200 Paesi!"
+  },
+  {
+    "question": "Qual è la gradazione alcolica (% vol) del classico Amaro del Capo?",
+    "answer": 35,
+    "unit": "% vol",
+    "funFact": "Contiene 29 erbe, fiori, frutti e radici calabresi e va servito ghiacciato a -20 °C!"
+  },
+  {
+    "question": "Quante erbe e spezie diverse compongono la ricetta segreta dello Jägermeister?",
+    "answer": 56,
+    "unit": "erbe",
+    "funFact": "56 ingredienti naturali macerati per settimane e poi invecchiati in botti di rovere per un anno."
+  },
+  {
+    "question": "Quanti anni ha in media una persona quando perde la verginità in Italia secondo le indagini ISTAT/Censis?",
+    "answer": 17,
+    "unit": "anni",
+    "funFact": "La media nazionale oscilla attorno ai 17,4 anni, molto in linea con il resto d'Europa."
+  },
+  {
+    "question": "Quanti grammi pesa una banconota da 50 euro?",
+    "answer": 1,
+    "unit": "grammo",
+    "funFact": "Pesa esattamente 0,92 grammi (circa 1 g): un milione di euro in biglietti da 50 pesa circa 18,4 kg!"
+  },
+  {
+    "question": "Quanti chilometri orari può raggiungere lo starnuto umano più violento?",
+    "answer": 160,
+    "unit": "km/h",
+    "funFact": "Uno starnuto potente può proiettare goccioline fino a 160 km/h — più veloce del limite in autostrada!"
+  },
+  {
+    "question": "Quanti fusi orari diversi attraversano il pianeta Terra durante i festeggiamenti di Capodanno?",
+    "answer": 38,
+    "unit": "fusi orari",
+    "funFact": "Tra mezz'ore e quarti d'ora locali, servono ben 26 ore affinché tutto il mondo entri nel nuovo anno!"
+  },
+  {
+    "question": "Quante persone in media si incontrano (incrociandole) nel corso di una vita intera?",
+    "answer": 80000,
+    "unit": "persone",
+    "funFact": "Circa 80.000 persone diverse: abbastanza da riempire uno stadio di San Siro intero!"
+  },
+  {
+    "question": "Quanti litri di caffè beve in media un italiano in un anno?",
+    "answer": 160,
+    "unit": "litri/anno",
+    "funFact": "Corrispondono a quasi 600 tazzine di espresso all'anno pro capite (ma i finlandesi ci battono in kg di caffè!)."
+  },
+  {
+    "question": "Qual è il record mondiale di hot dog mangiati in soli 10 minuti (Joey Chestnut)?",
+    "answer": 76,
+    "unit": "hot dog",
+    "funFact": "76 panini completi di würstel in 10 minuti al Nathan's Contest di Coney Island: oltre 7 al minuto!"
+  },
+  {
+    "question": "Quante ore dura in media il volo diretto più lungo al mondo (Singapore – New York)?",
+    "answer": 19,
+    "unit": "ore",
+    "funFact": "Oltre 15.300 km senza scalo: abbastanza per guardare tutta la trilogia del Signore degli Anelli due volte!"
+  },
+  {
+    "question": "Quanti anni vive in media uno squalo della Groenlandia, il vertebrato più longevo del pianeta?",
+    "answer": 400,
+    "unit": "anni",
+    "funFact": "Raggiunge la maturità sessuale solo attorno ai 150 anni: uno squalo vivo oggi potrebbe essere nato nel 1600!"
+  },
+  {
+    "question": "Quanti centimetri misura l'altezza della bottiglia di Champagne 'Melchizedec' (equivalente a 40 bottiglie standard)?",
+    "answer": 110,
+    "unit": "cm",
+    "funFact": "Contiene ben 30 litri di Champagne e pesa circa 54 kg piena: servono due baristi solo per versarla!"
+  },
+  {
+    "question": "Qual è la percentuale di coppie che oggi dichiara di essersi conosciuta online (dating app o social)?",
+    "answer": 39,
+    "unit": "%",
+    "funFact": "Quasi 4 coppie su 10 nascono ormai da uno swipe o da una risposta a una storia Instagram!"
+  },
+  {
+    "question": "Quanti chilometri di distanza percorre in media un calciatore di Serie A in una partita di 90 minuti?",
+    "answer": 11,
+    "unit": "km",
+    "funFact": "I centrocampisti di fascia arrivano spesso oltre i 12,5 km a partita, i portieri intorno ai 4–5 km."
+  },
+  {
+    "question": "Quanti secondi dura il record mondiale di apnea statica sott'acqua (senza respirare ossigeno puro)?",
+    "answer": 695,
+    "unit": "secondi",
+    "funFact": "11 minuti e 35 secondi! Con pre-respirazione di ossigeno puro il record supera addirittura i 24 minuti."
+  },
+  {
+    "question": "Quanti gradi Celsius raggiunge la superficie esterna del Sole?",
+    "answer": 5500,
+    "unit": "°C",
+    "funFact": "Ma nel nucleo centrale la temperatura esplode fino a 15 milioni di gradi!"
+  },
+  {
+    "question": "Quanti tasti ha un pianoforte da concerto standard?",
+    "answer": 88,
+    "unit": "tasti",
+    "funFact": "52 tasti bianchi e 36 tasti neri."
+  },
+  {
+    "question": "Quanti episodi in totale ha la storica sitcom americana 'Friends'?",
+    "answer": 236,
+    "unit": "episodi",
+    "funFact": "10 stagioni andate in onda dal 1994 al 2004, ancora tra le serie più riviste al mondo."
+  },
+  {
+    "question": "Quanti grammi di zucchero contiene una lattina classica di Coca-Cola da 33 cl?",
+    "answer": 35,
+    "unit": "grammi",
+    "funFact": "Equivalgono a circa 7–9 bustine di zucchero da bar!"
+  },
+  {
+    "question": "Quanti metri è alta la Statua della Libertà a New York (incluso il piedistallo)?",
+    "answer": 93,
+    "unit": "metri",
+    "funFact": "La sola statua in rame misura 46 metri; il piedistallo ne aggiunge altri 47."
+  },
+  {
+    "question": "Quanti minuti in media passa una persona sul water nell'arco di un intero anno (in ore)?",
+    "answer": 90,
+    "unit": "ore/anno",
+    "funFact": "Circa 15 minuti al giorno — di cui almeno 10 usati esclusivamente per scrollare reel sul telefono!"
+  },
+  {
+    "question": "Quanti chili di pasta consuma in media un cittadino italiano in un anno?",
+    "answer": 23,
+    "unit": "kg/anno",
+    "funFact": "L'Italia resta saldamente al 1° posto mondiale per consumo pro capite di pasta!"
+  },
+  {
+    "question": "Quante carte ci sono in un mazzo tradizionale di carte napoletane da briscola?",
+    "answer": 40,
+    "unit": "carte",
+    "funFact": "4 semi (Denari, Coppe, Spade, Bastoni) da 10 carte ciascuno: perfette per litigare al bar."
+  },
+  {
+    "question": "Quante calorie contiene circa un singolo shot (40 ml) di Vodka liscia?",
+    "answer": 92,
+    "unit": "kcal",
+    "funFact": "Zero carboidrati e zero grassi, ma quasi 100 kcal pure derivanti dall'etanolo!"
+  },
+  {
+    "question": "Quanti chilometri al secondo viaggia la Terra attorno al Sole mentre stiamo brindando?",
+    "answer": 30,
+    "unit": "km/sec",
+    "funFact": "Oltre 107.000 km/h nello spazio: anche restando seduti sullo sgabello state andando fortissimo!"
+  },
+  {
+    "question": "Quanti giorni ha passato ininterrottamente sveglio il detentore del record storico Randy Gardner (1964)?",
+    "answer": 11,
+    "unit": "giorni",
+    "funFact": "264 ore senza chiudere occhio: il Guinness poi abolì la categoria perché troppo pericolosa per la salute."
+  },
+  {
+    "question": "Quante bottiglie di Prosecco vengono prodotte approssimativamente in Italia ogni anno (in milioni)?",
+    "answer": 650,
+    "unit": "milioni",
+    "funFact": "Oltre 650 milioni di bottiglie l'anno esportate in tutto il globo: il re incontrastato degli Spritz!"
   }
 ]

@@ -140,6 +140,11 @@ export async function createRoom({
     roundsSinceLastEvent: 0,
     nextEventDueIn: 2,
     doublePointsNextRound: false,
+    gamePlayCounts: {},
+    lastMainCategory: null,
+    mainRoundsSinceSpecial: 0,
+    nextSpecialDueIn: 2,
+    lastSpecialKind: null,
     activeGame: null,
     activeGameId: null,
     gameState: null,
@@ -208,6 +213,11 @@ export async function startRealMatch(roomCode, durationId = '1h30') {
     roundsSinceLastEvent: 0,
     nextEventDueIn: 2,
     doublePointsNextRound: false,
+    gamePlayCounts: {},
+    lastMainCategory: null,
+    mainRoundsSinceSpecial: 0,
+    nextSpecialDueIn: 2,
+    lastSpecialKind: null,
     activeGame: null,
     activeGameId: null,
     gameState: null,
@@ -772,6 +782,9 @@ export async function triggerBaristaEvent(roomCode, eventObj) {
     lastEventId: eventObj.id,
     roundsSinceLastEvent: 0,
     nextEventDueIn: nextDue,
+    mainRoundsSinceSpecial: 0,
+    nextSpecialDueIn: nextDue,
+    lastSpecialKind: 'event',
     statusMessage: `Evento del Barista: ${eventObj.title}!`,
   });
 }
@@ -935,8 +948,9 @@ export async function clearGameData(roomCode) {
   });
 }
 
-export async function launchMinigame(roomCode, gameId, gameName) {
-  return updateRoomState(roomCode, {
+export async function launchMinigame(roomCode, gameId, gameName, gameCategory = null) {
+  const room = await getRoom(roomCode);
+  const updates = {
     status: 'minigame',
     activeGame: gameId,
     activeGameId: gameId,
@@ -945,7 +959,24 @@ export async function launchMinigame(roomCode, gameId, gameName) {
     activePenalties: null,
     activeEvent: null,
     statusMessage: `Prova attiva: ${gameName}! Guarda il proiettore.`,
-  });
+  };
+
+  if (room && !room.isSandbox) {
+    const prevCounts = { ...(room.gamePlayCounts || {}) };
+    prevCounts[gameId] = Number(prevCounts[gameId] || 0) + 1;
+    updates.gamePlayCounts = prevCounts;
+
+    if (gameCategory === 'phone' || gameCategory === 'live') {
+      updates.lastMainCategory = gameCategory;
+      updates.mainRoundsSinceSpecial = Number(room.mainRoundsSinceSpecial || 0) + 1;
+    } else if (gameCategory === 'intermezzo') {
+      updates.mainRoundsSinceSpecial = 0;
+      updates.nextSpecialDueIn = Math.random() < 0.5 ? 2 : 3;
+      updates.lastSpecialKind = 'intermezzo';
+    }
+  }
+
+  return updateRoomState(roomCode, updates);
 }
 
 export async function returnToHub(roomCode) {
@@ -986,6 +1017,11 @@ export async function resetRoomForRematch(roomCode, returnToHome = false) {
     roundsSinceLastEvent: 0,
     nextEventDueIn: 2,
     doublePointsNextRound: false,
+    gamePlayCounts: {},
+    lastMainCategory: null,
+    mainRoundsSinceSpecial: 0,
+    nextSpecialDueIn: 2,
+    lastSpecialKind: null,
     activeGame: null,
     activeGameId: null,
     gameState: null,

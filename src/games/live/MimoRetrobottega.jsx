@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import mimoData from '../../data/mimo.json';
 import { drawUnique } from '../../utils/deckManager';
+import { playUrgentTick, playBuzzer, playReveal } from '../../utils/soundEngine';
 import RankingReview from '../shared/RankingReview';
 
 const TURN_SECONDS = 60;
@@ -68,6 +69,7 @@ export default function MimoRetrobottega({
 
   const handleGuessed = () => {
     if (stage !== 'active') return;
+    playReveal();
     setTurnPoints((p) => p + 1);
     setPassLockLeft(0);
     drawNextPrompt();
@@ -88,12 +90,16 @@ export default function MimoRetrobottega({
   useEffect(() => {
     if (stage !== 'active') return undefined;
     if (secondsLeft <= 0) {
+      playBuzzer();
       setScoresByTeam((prev) => ({
         ...prev,
         [currentTeam.id]: turnPoints,
       }));
       setStage('turn_done');
       return undefined;
+    }
+    if (secondsLeft <= 5) {
+      playUrgentTick();
     }
 
     const id = setTimeout(() => {

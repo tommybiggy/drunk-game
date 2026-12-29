@@ -1,3 +1,6 @@
+import eventiData from '../data/eventi.json';
+import { drawUnique } from '../utils/deckManager';
+
 /**
  * Regole centralizzate per "Al Bancone" — Party Game 18+ di Capodanno.
  * Palette e atmosfere di fase aggiornate al design system "Pub Vintage / Carta & Lavagna".
@@ -244,117 +247,23 @@ const FORBIDDEN_WORDS = [
   'IO',
   'MEZZANOTTE',
   'BRINDISI',
+  'SPRITZ',
+  'VINO',
+  'SI',
+  'PROVA',
 ];
 
 /**
- * Set di 8 Eventi Casuali del Barista.
+ * Set completo di 22 Eventi Casuali del Barista caricati da `src/data/eventi.json`.
  */
-export const BARISTA_EVENTS = [
-  {
-    id: 'giro_casa',
-    title: 'Giro Offre la Casa!',
-    badge: 'BRINDISI COLLETTIVO',
-    icon: 'Beer',
-    accent: '#d97706',
-    description:
-      'Il barista stappa una bottiglia speciale! Tutti i giocatori alzano il bicchiere e bevono 1 sorso insieme per festeggiare. In più, ogni squadra guadagna +5 cl nella propria pinta!',
-    dosageNote: '½ shot / 1 sorso per TUTTI i giocatori',
-    effectType: 'all_bonus_cl',
-    effectValue: 5,
-    actionLabel: 'Applica +5 cl a tutte le squadre',
-  },
-  {
-    id: 'parola_vietata',
-    title: 'Parola Vietata al Bancone',
-    badge: 'REGOLA ATTIVA',
-    icon: 'Ban',
-    accent: '#c83e2b',
-    description:
-      'Da questo momento fino al prossimo Evento del Barista, chiunque pronunci la parola vietata qui sotto paga subito pegno!',
-    dosageNote: '½ shot / 1 sorso ogni volta che scappa la parola',
-    effectType: 'forbidden_word',
-    actionLabel: null,
-  },
-  {
-    id: 'tassa_primo',
-    title: 'Tassa sul Primo',
-    badge: 'COLPO AL LEADER',
-    icon: 'Crown',
-    accent: '#b84a1c',
-    description:
-      'Chi comanda il bancone paga il conto! La squadra attualmente in 1ª posizione deve bere un giro punitivo... oppure pagare una tassa di -10 cl dalla propria pinta.',
-    dosageNote: '1 shot / 2 sorsi per tutta la squadra in testa (oppure -10 cl)',
-    effectType: 'tax_leader_cl',
-    effectValue: -10,
-    actionLabel: 'Riscuoti tassa (-10 cl al 1° posto)',
-  },
-  {
-    id: 'all_in_x2',
-    title: 'All-In: Punti Doppi!',
-    badge: 'MOLTIPLICATORE x2',
-    icon: 'Flame',
-    accent: '#9e231b',
-    description:
-      'Il barista alza la posta! La prossima sfida assegnerà PUNTI DOPPI (x2) a tutte le posizioni sul podio. Preparatevi a ribaltare la classifica!',
-    dosageNote: 'Prossimo podio: cl raddoppiati automaticamente',
-    effectType: 'double_points_next',
-    actionLabel: 'Attiva Punti Doppi (x2) sul prossimo round',
-  },
-  {
-    id: 'scambio_boccale',
-    title: 'Scambio di Boccale',
-    badge: 'FURTO AL BANCONE',
-    icon: 'ArrowLeftRight',
-    accent: '#1e6f68',
-    description:
-      'Colpo di mano mentre il barista è girato! La squadra attualmente ultima ruba 15 cl direttamente dalla pinta della squadra in 1ª posizione.',
-    dosageNote: 'Ultima squadra +15 cl | Prima squadra -15 cl',
-    effectType: 'steal_from_leader',
-    effectValue: 15,
-    actionLabel: "Esegui furto (15 cl dal 1° all'ultimo)",
-  },
-  {
-    id: 'mano_debole',
-    title: 'Mano Debole Obbligatoria',
-    badge: 'SFIDA DI DESTREZZA',
-    icon: 'Hand',
-    accent: '#8b2942',
-    description:
-      'Per i prossimi 2 round tutti possono toccare e sollevare il bicchiere SOLO con la mano non dominante (sinistra per i destri, destra per i mancini). Chi viene beccato beve!',
-    dosageNote: '½ shot / 1 sorso per ogni distrazione',
-    effectType: 'social_rule',
-    actionLabel: null,
-  },
-  {
-    id: 'shot_rimonta',
-    title: 'Shot di Rimonta',
-    badge: 'AIUTO DALLA CASA',
-    icon: 'Sparkles',
-    accent: '#2f6f46',
-    description:
-      'Nessuno resta a secco a Capodanno! La squadra attualmente ultima può fare un brindisi di coraggio (½ shot / 1 sorso a testa) per ricevere subito un boost di +15 cl!',
-    dosageNote: '½ shot / 1 sorso → +15 cl alla squadra ultima',
-    effectType: 'boost_last_cl',
-    effectValue: 15,
-    actionLabel: "Assegna +15 cl all'ultima squadra",
-  },
-  {
-    id: 'sguardo_ghiaccio',
-    title: 'Brindisi Sguardo di Ghiaccio',
-    badge: 'DUELLO DI COPPIA',
-    icon: 'Eye',
-    accent: '#2b4c7e',
-    description:
-      'Prima del prossimo round fate un brindisi fissando negli occhi il giocatore alla vostra destra senza ridere né distogliere lo sguardo per 10 secondi. Chi cede per primo paga!',
-    dosageNote: '½ shot / 1 sorso a chi ride o abbassa lo sguardo',
-    effectType: 'social_rule',
-    actionLabel: null,
-  },
-];
+export const BARISTA_EVENTS = eventiData;
 
 export function drawRandomBaristaEvent(lastEventId = null) {
-  const pool = BARISTA_EVENTS.filter((e) => e.id !== lastEventId);
-  const picked = pool[Math.floor(Math.random() * pool.length)] || BARISTA_EVENTS[0];
+  let picked = drawUnique('barista_events', BARISTA_EVENTS);
+  if (picked && picked.id === lastEventId && BARISTA_EVENTS.length > 1) {
+    picked = drawUnique('barista_events', BARISTA_EVENTS) || picked;
+  }
+  if (!picked) picked = BARISTA_EVENTS[0];
 
   const eventPayload = {
     ...picked,

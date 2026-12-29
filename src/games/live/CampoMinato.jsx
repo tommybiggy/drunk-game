@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import campoData from '../../data/campominato.json';
 import { drawUnique } from '../../utils/deckManager';
+import { playExplosion, playUrgentTick, playBuzzer } from '../../utils/soundEngine';
 import RankingReview from '../shared/RankingReview';
 
 const DEFAULT_ROUNDS = 3;
@@ -52,6 +53,7 @@ export default function CampoMinato({
   };
 
   const openExplosion = () => {
+    playExplosion();
     setVictimId(activeTeam?.id || teams[0]?.id || null);
     setOwnerId('none');
     setStage('explosion');
@@ -91,7 +93,13 @@ export default function CampoMinato({
   // Timer di pressione da 10s opzionale
   useEffect(() => {
     if (stage !== 'playing' || !timerEnabled) return undefined;
-    if (timerLeft <= 0) return undefined;
+    if (timerLeft <= 0) {
+      playBuzzer();
+      return undefined;
+    }
+    if (timerLeft <= 5) {
+      playUrgentTick();
+    }
     const id = setTimeout(() => setTimerLeft((t) => Math.max(0, t - 1)), 1000);
     return () => clearTimeout(id);
   }, [stage, timerEnabled, timerLeft]);

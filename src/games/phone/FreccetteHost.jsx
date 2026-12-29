@@ -10,6 +10,7 @@ import {
   Flame,
 } from 'lucide-react';
 import { setGameState } from '../../firebase/roomService';
+import { playDartThrow, playBalloonPop } from '../../utils/soundEngine';
 import RankingReview from '../shared/RankingReview';
 
 const CANVAS_SIZE = 580;
@@ -507,6 +508,7 @@ export default function FreccetteHost({
     const yPx = minPos + aimYRef.current * (maxPos - minPos);
 
     const dartScore = scoreDartAt(xPx, yPx);
+    playDartThrow();
 
     // Controlla collisione con uno dei palloncini
     const hitBalloon = balloonsRef.current.find(
@@ -515,6 +517,7 @@ export default function FreccetteHost({
 
     if (hitBalloon) {
       balloonsRef.current = balloonsRef.current.filter((b) => b.id !== hitBalloon.id);
+      setTimeout(() => playBalloonPop(hitBalloon.color), 90);
     }
 
     let finalDartPoints = dartScore.points;

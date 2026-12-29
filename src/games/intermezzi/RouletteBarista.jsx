@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import rouletteData from '../../data/roulette.json';
 import { drawUnique } from '../../utils/deckManager';
+import { playRouletteTick, playReveal, playUrgentTick, playBuzzer } from '../../utils/soundEngine';
 
 const MICRO_TIMER_SECONDS = 15;
 
@@ -66,8 +67,12 @@ export default function RouletteBarista({
   // Animazione rullo con decelerazione progressiva stile ruota da bar
   useEffect(() => {
     if (stage !== 'spinning' || reelItems.length === 0) return undefined;
+    playRouletteTick();
     if (reelIndex >= reelItems.length - 1) {
-      const doneTimer = setTimeout(() => setStage('challenge'), 420);
+      const doneTimer = setTimeout(() => {
+        playReveal();
+        setStage('challenge');
+      }, 420);
       return () => clearTimeout(doneTimer);
     }
 
@@ -84,8 +89,12 @@ export default function RouletteBarista({
   useEffect(() => {
     if (!timerRunning || stage !== 'challenge') return undefined;
     if (secondsLeft <= 0) {
+      playBuzzer();
       setTimerRunning(false);
       return undefined;
+    }
+    if (secondsLeft <= 5) {
+      playUrgentTick();
     }
     const id = setTimeout(() => setSecondsLeft((s) => s - 1), 1000);
     return () => clearTimeout(id);

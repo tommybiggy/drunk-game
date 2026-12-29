@@ -13,7 +13,7 @@
   },
   {
     "category": "Scienza",
-    "question": "Quale pianeta del Sistema Solare è famoso per avere il maggior numero di lune conosciute?",
+    "question": "Quale pianeta del Sistema Solare ha il maggior numero di lune conosciute?",
     "options": ["Giove", "Saturno", "Urano", "Nettuno"],
     "correctIndex": 1
   },
@@ -49,7 +49,7 @@
   },
   {
     "category": "Storia",
-    "question": "Quale imperatore romano fece costruire il Colosseo (Anfiteatro Flavio)?",
+    "question": "Quale imperatore romano avviò la costruzione del Colosseo (Anfiteatro Flavio)?",
     "options": ["Nerone", "Vespasiano", "Giulio Cesare", "Adriano"],
     "correctIndex": 1
   },
@@ -173,7 +173,7 @@
     "correctIndex": 2
   },
   {
-    "category": "Curiosità",
+    "category": "Scienza",
     "question": "Qual è il metallo che si trova allo stato liquido a temperatura ambiente?",
     "options": ["Piombo", "Mercurio", "Zinco", "Alluminio"],
     "correctIndex": 1
@@ -227,9 +227,531 @@
     "correctIndex": 2
   },
   {
-    "category": "Curiosità",
+    "category": "Sport",
     "question": "Quanti minuti dura un tempo regolamentare in una partita di calcio professionistico?",
     "options": ["35 minuti", "40 minuti", "45 minuti", "50 minuti"],
     "correctIndex": 2
+  },
+  {
+    "category": "Geografia",
+    "question": "Qual è la capitale del Canada?",
+    "options": ["Toronto", "Vancouver", "Ottawa", "Montreal"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Geografia",
+    "question": "Quale Stato africano ha come capitale Nairobi?",
+    "options": ["Tanzania", "Kenya", "Etiopia", "Uganda"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Geografia",
+    "question": "Quale oceano bagna le coste del Perù?",
+    "options": ["Oceano Atlantico", "Oceano Indiano", "Oceano Pacifico", "Oceano Artico"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Geografia",
+    "question": "In quale Paese si trova la città antica di Petra, scavata nella roccia rosa?",
+    "options": ["Egitto", "Giordania", "Marocco", "Oman"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Geografia",
+    "question": "Qual è il deserto caldo più grande del mondo?",
+    "options": ["Deserto del Gobi", "Deserto del Kalahari", "Deserto del Sahara", "Deserto di Atacama"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Geografia",
+    "question": "Qual è la capitale dell'Islanda?",
+    "options": ["Oslo", "Reykjavík", "Helsinki", "Tórshavn"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Geografia",
+    "question": "Quale Stretto separa l'Europa dall'Africa tra Spagna e Marocco?",
+    "options": ["Stretto del Bosforo", "Stretto di Messina", "Stretto di Gibilterra", "Stretto di Hormuz"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Geografia",
+    "question": "Qual è la montagna più alta del continente africano?",
+    "options": ["Monte Kenya", "Kilimangiaro", "Atlante", "Monte Camerun"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Geografia",
+    "question": "Quale nazione sudamericana parla ufficialmente il portoghese?",
+    "options": ["Argentina", "Colombia", "Brasile", "Uruguay"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Geografia",
+    "question": "In quale Paese europeo si trova la regione storica della Transilvania?",
+    "options": ["Bulgaria", "Ungheria", "Romania", "Serbia"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Storia",
+    "question": "In quale anno scoppiò la Rivoluzione Francese con la presa della Bastiglia?",
+    "options": ["1776", "1789", "1804", "1815"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Storia",
+    "question": "Quale nave passeggeri affondò nell'Atlantico nell'aprile del 1912?",
+    "options": ["Lusitania", "Britannic", "Titanic", "Andrea Doria"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Storia",
+    "question": "Chi fu il primo presidente degli Stati Uniti d'America?",
+    "options": ["Thomas Jefferson", "Abraham Lincoln", "George Washington", "Benjamin Franklin"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Storia",
+    "question": "In quale anno nacque ufficialmente la Repubblica Italiana tramite referendum?",
+    "options": ["1943", "1945", "1946", "1948"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Storia",
+    "question": "Quale civiltà antica costruì la cittadella di Machu Picchu sulle Ande?",
+    "options": ["Maya", "Aztechi", "Inca", "Olmecchi"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Storia",
+    "question": "Chi era il re macedone allievo di Aristotele che conquistò l'Impero Persiano?",
+    "options": ["Filippo II", "Alessandro Magno", "Leonida", "Pericle"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Storia",
+    "question": "In quale città fu firmata la pace che sancì la fine della Prima Guerra Mondiale con la Germania nel 1919?",
+    "options": ["Vienna", "Versailles", "Ginevra", "Yalta"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Storia",
+    "question": "Quale celebre regina d'Egitto ebbe relazioni con Giulio Cesare e Marco Antonio?",
+    "options": ["Nefertiti", "Hatshepsut", "Cleopatra VII", "Isis"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Storia",
+    "question": "In quale anno Cristoforo Colombo approdò per la prima volta nelle Americhe?",
+    "options": ["1453", "1492", "1504", "1519"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Storia",
+    "question": "Chi dipinse gli affreschi della volta della Cappella Sistina?",
+    "options": ["Raffaello Sanzio", "Leonardo da Vinci", "Michelangelo Buonarroti", "Donatello"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Scienza",
+    "question": "Qual è il pianeta più vicino al Sole?",
+    "options": ["Venere", "Marte", "Mercurio", "Terra"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Scienza",
+    "question": "Qual è la formula chimica dell'anidride carbonica?",
+    "options": ["CO", "CO2", "H2O2", "CH4"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Scienza",
+    "question": "Quale organo del corpo umano produce l'insulina?",
+    "options": ["Fegato", "Reni", "Pancreas", "Milza"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Scienza",
+    "question": "Chi formulò la teoria della relatività generale?",
+    "options": ["Isaac Newton", "Nikola Tesla", "Albert Einstein", "Galileo Galilei"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Scienza",
+    "question": "Qual è l'elemento chimico più abbondante nell'intero Universo?",
+    "options": ["Ossigeno", "Carbonio", "Idrogeno", "Elio"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Scienza",
+    "question": "Quanti cromosomi possiede normalmente una cellula somatica umana?",
+    "options": ["23", "44", "46", "48"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Scienza",
+    "question": "Qual è la vitamina prodotta principalmente dalla pelle grazie all'esposizione solare?",
+    "options": ["Vitamina A", "Vitamina B12", "Vitamina C", "Vitamina D"],
+    "correctIndex": 3
+  },
+  {
+    "category": "Scienza",
+    "question": "Quale unità di misura si usa nel Sistema Internazionale per la resistenza elettrica?",
+    "options": ["Volt", "Ampere", "Ohm", "Watt"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Scienza",
+    "question": "Quale mammifero marino è il più grande animale mai esistito sulla Terra?",
+    "options": ["Capodoglio", "Balenottera azzurra", "Orca", "Megattera"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Scienza",
+    "question": "Qual è la scala più usata al mondo per misurare la magnitudo di un terremoto?",
+    "options": ["Scala Beaufort", "Scala Mercalli", "Scala Richter", "Scala Mohs"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Cinema",
+    "question": "Quale film del 1999 ha reso celebre la scena della pillola rossa e della pillola blu?",
+    "options": ["Fight Club", "Matrix", "Inception", "Blade Runner"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Cinema",
+    "question": "Chi interpreta il protagonista Jack Dawson nel film 'Titanic'?",
+    "options": ["Brad Pitt", "Matt Damon", "Leonardo DiCaprio", "Johnny Depp"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Cinema",
+    "question": "Come si chiama il pianeta immaginario popolato dai Na'vi in 'Avatar'?",
+    "options": ["Arrakis", "Pandora", "Tatooine", "Krypton"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Cinema",
+    "question": "Quale regista ha diretto la trilogia de 'Il Signore degli Anelli'?",
+    "options": ["Steven Spielberg", "Ridley Scott", "Peter Jackson", "James Cameron"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Cinema",
+    "question": "In quale celebre film di fantascienza del 1985 una DeLorean viaggia nel tempo?",
+    "options": ["Terminator", "Ritorno al futuro", "Ghostbusters", "E.T."],
+    "correctIndex": 1
+  },
+  {
+    "category": "Cinema",
+    "question": "Quale film sudcoreano del 2019 ha vinto l'Oscar come Miglior Film?",
+    "options": ["Oldboy", "Train to Busan", "Parasite", "Memories of Murder"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Cinema",
+    "question": "Quale attore interpreta il Joker in 'Il cavaliere oscuro' (2008) vincendo l'Oscar postumo?",
+    "options": ["Joaquin Phoenix", "Jared Leto", "Heath Ledger", "Jack Nicholson"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Cinema",
+    "question": "Chi ha diretto il capolavoro italiano 'La grande bellezza'?",
+    "options": ["Matteo Garrone", "Paolo Sorrentino", "Giuseppe Tornatore", "Nanni Moretti"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Serie TV",
+    "question": "Qual è il nome dello pseudonimo da spacciatore di Walter White in 'Breaking Bad'?",
+    "options": ["Gus Fring", "Heisenberg", "Saul Goodman", "Pinkman"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Serie TV",
+    "question": "In 'La Casa di Carta', quale nome di città usa il personaggio interpretato da Úrsula Corberó?",
+    "options": ["Berlino", "Nairobi", "Tokyo", "Rio"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Serie TV",
+    "question": "Come si chiama la dimensione oscura e parallela di 'Stranger Things'?",
+    "options": ["Il Sottosopra", "L'Oltremondo", "La Zona Morta", "Il Vuoto"],
+    "correctIndex": 0
+  },
+  {
+    "category": "Serie TV",
+    "question": "Qual è il motto della Casata Stark in 'Il Trono di Spade' (Game of Thrones)?",
+    "options": ["Fuoco e Sangue", "L'inverno sta arrivando", "Noi non seminiamo", "Udite il mio ruggito"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Serie TV",
+    "question": "In quale città è ambientata la serie cult 'Gomorra'?",
+    "options": ["Palermo", "Roma", "Napoli", "Bari"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Serie TV",
+    "question": "Come si chiama la caffetteria dove si ritrovano i protagonisti di 'Friends'?",
+    "options": ["Luke's Diner", "MacLaren's Pub", "Central Perk", "Monk's Café"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Serie TV",
+    "question": "Qual è il numero della tuta del protagonista Seong Gi-hun nella prima stagione di 'Squid Game'?",
+    "options": ["001", "067", "218", "456"],
+    "correctIndex": 3
+  },
+  {
+    "category": "Musica",
+    "question": "Quale cantante britannica ha inciso la hit mondiale 'Rolling in the Deep'?",
+    "options": ["Amy Winehouse", "Adele", "Dua Lipa", "Sia"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Musica",
+    "question": "Chi era il leggendario frontman dei Queen?",
+    "options": ["Brian May", "David Bowie", "Freddie Mercury", "Elton John"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Musica",
+    "question": "Quale cantante italiano ha scritto e cantato 'Albachiara'?",
+    "options": ["Luciano Ligabue", "Vasco Rossi", "Zucchero", "Eros Ramazzotti"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Musica",
+    "question": "In quale città statunitense è nato storicamente il genere musicale Jazz?",
+    "options": ["Chicago", "Detroit", "New Orleans", "Nashville"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Musica",
+    "question": "Quale rapper americano ha pubblicato 'Lose Yourself' per il film '8 Mile'?",
+    "options": ["Snoop Dogg", "50 Cent", "Eminem", "Dr. Dre"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Musica",
+    "question": "Quanti musicisti formavano la band originale dei Beatles?",
+    "options": ["3", "4", "5", "6"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Musica",
+    "question": "Quale compositore classico ha scritto le 'Quattro Stagioni'?",
+    "options": ["Wolfgang Amadeus Mozart", "Ludwig van Beethoven", "Antonio Vivaldi", "Johann Sebastian Bach"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Musica",
+    "question": "Con quale brano Mahmood vinse il Festival di Sanremo nel 2019?",
+    "options": ["Brividi", "Soldi", "Tuta Gold", "Gioventù bruciata"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Sport",
+    "question": "Quanti titoli Mondiali di calcio ha vinto in totale la Nazionale Italiana?",
+    "options": ["3", "4", "5", "6"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Sport",
+    "question": "Quale tennista italiano è diventato il primo nella storia a raggiungere il n. 1 del ranking ATP nel 2024?",
+    "options": ["Matteo Berrettini", "Adriano Panatta", "Jannik Sinner", "Lorenzo Musetti"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Sport",
+    "question": "Quale leggenda della NBA indossava il celebre numero 23 nei Chicago Bulls?",
+    "options": ["Kobe Bryant", "Michael Jordan", "Magic Johnson", "Larry Bird"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Sport",
+    "question": "Quale scuderia di Formula 1 ha sede a Maranello?",
+    "options": ["Lamborghini", "Maserati", "Ferrari", "Alfa Romeo"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Sport",
+    "question": "Su quale superficie si gioca lo storico torneo di tennis di Wimbledon?",
+    "options": ["Terra battuta", "Cemento", "Erba", "Sintetico indoor"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Sport",
+    "question": "Quale velocista giamaicano detiene il record del mondo sui 100 metri piani (9,58s)?",
+    "options": ["Yohan Blake", "Carl Lewis", "Usain Bolt", "Asafa Powell"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Sport",
+    "question": "Quanti punti vale un tiro da dietro l'arco nel basket?",
+    "options": ["1 punto", "2 punti", "3 punti", "4 punti"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Sport",
+    "question": "Quale squadra ha vinto più UEFA Champions League nella storia?",
+    "options": ["AC Milan", "Bayern Monaco", "Real Madrid", "Liverpool"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Italia",
+    "question": "Qual è il capoluogo di regione della Calabria?",
+    "options": ["Reggio Calabria", "Cosenza", "Catanzaro", "Crotone"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Italia",
+    "question": "Quale vulcano attivo si trova sull'isola di Sicilia?",
+    "options": ["Vesuvio", "Etna", "Campi Flegrei", "Monte Amiata"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Italia",
+    "question": "In quale città italiana si corre il celebre Palio in Piazza del Campo?",
+    "options": ["Lucca", "Arezzo", "Siena", "Perugia"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Italia",
+    "question": "Qual è il fiume più lungo d'Italia?",
+    "options": ["Tevere", "Adige", "Po", "Arno"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Italia",
+    "question": "Quale regione italiana è composta da una sola provincia autonoma (senza province ordinarie)?",
+    "options": ["Molise", "Valle d'Aosta", "Basilicata", "Umbria"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Italia",
+    "question": "In quale città si trova la celebre Mole Antonelliana?",
+    "options": ["Milano", "Genova", "Torino", "Bologna"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Cucina & Bar",
+    "question": "Quale distillato è la base alcolica tradizionale del cocktail Mojito?",
+    "options": ["Vodka", "Gin", "Rum bianco", "Cachaça"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Cucina & Bar",
+    "question": "Quale celebre birra scura irlandese è famosa per la schiuma cremosa all'azoto?",
+    "options": ["Heineken", "Guinness", "Paulaner", "Stella Artois"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Cucina & Bar",
+    "question": "Quale distillato brasiliano ricavato dalla canna da zucchero è la base della Caipirinha?",
+    "options": ["Mezcal", "Pisco", "Cachaça", "Bourbon"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Cucina & Bar",
+    "question": "Qual è l'ingrediente principale che dà il gusto tipico al pesto alla genovese?",
+    "options": ["Prezzemolo", "Rucola", "Basilico", "Salvia"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Cucina & Bar",
+    "question": "In quale regione francese si produce esclusivamente l'autentico Champagne DOC?",
+    "options": ["Bordeaux", "Borgogna", "Champagne", "Alsazia"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Cucina & Bar",
+    "question": "Quale cocktail combina Vodka, ginger beer e succo di lime, servito spesso in tazza di rame?",
+    "options": ["Cosmopolitan", "Moscow Mule", "Bloody Mary", "Long Island"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Cucina & Bar",
+    "question": "Quale spezia pregiatissima dà il colore giallo intenso al risotto alla milanese?",
+    "options": ["Curcuma", "Curry", "Zafferano", "Paprika"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Cucina & Bar",
+    "question": "Da quale cereale si ottiene principalmente il vero Sakè giapponese?",
+    "options": ["Orzo", "Grano saraceno", "Riso", "Miglio"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Cucina & Bar",
+    "question": "Quale ingrediente NON fa parte della ricetta classica dell'Aperol Spritz?",
+    "options": ["Prosecco", "Aperol", "Soda", "Succo di mirtillo"],
+    "correctIndex": 3
+  },
+  {
+    "category": "Cultura Pop",
+    "question": "Qual è il nome del celebre idraulico baffuto mascotte della Nintendo?",
+    "options": ["Sonic", "Mario", "Crash", "Link"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Cultura Pop",
+    "question": "In 'Dragon Ball', quante sfere del drago servono per evocare il drago Shenron?",
+    "options": ["5", "6", "7", "9"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Cultura Pop",
+    "question": "Come si chiama il bar frequentato abitualmente da Homer Simpson a Springfield?",
+    "options": ["Bar di Barney", "Taverna di Boe (Moe's)", "Pub di Ned", "Saloon di Krusty"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Cultura Pop",
+    "question": "Quale social network è stato fondato da Mark Zuckerberg nel 2004 ad Harvard?",
+    "options": ["Twitter", "Instagram", "Facebook", "LinkedIn"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Cultura Pop",
+    "question": "Quale supereroe della DC Comics protegge la città immaginaria di Gotham City?",
+    "options": ["Superman", "Flash", "Batman", "Aquaman"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Letteratura",
+    "question": "Chi è l'autore de 'La Divina Commedia'?",
+    "options": ["Francesco Petrarca", "Giovanni Boccaccio", "Dante Alighieri", "Ludovico Ariosto"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Letteratura",
+    "question": "Quale scrittore inglese ha creato il celebre detective Sherlock Holmes?",
+    "options": ["Agatha Christie", "Arthur Conan Doyle", "Charles Dickens", "Oscar Wilde"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Letteratura",
+    "question": "Come si chiama il celebre romanzo di Alessandro Manzoni ambientato in Lombardia nel '600?",
+    "options": ["I Malavoglia", "I Promessi Sposi", "Il Gattopardo", "Il fu Mattia Pascal"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Arte",
+    "question": "Chi ha dipinto la 'Gioconda' (Monna Lisa)?",
+    "options": ["Sandro Botticelli", "Caravaggio", "Leonardo da Vinci", "Tiziano"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Curiosità",
+    "question": "Quale animale è raffigurato al centro dello stemma della Ferrari?",
+    "options": ["Un toro", "Un leone", "Un cavallino rampante", "Un'aquila"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Curiosità",
+    "question": "Quanti lati ha un ettagono regolare?",
+    "options": ["6", "7", "8", "9"],
+    "correctIndex": 1
   }
 ]

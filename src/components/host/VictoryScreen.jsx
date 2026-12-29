@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Trophy, RotateCcw, Settings, Crown, Home } from 'lucide-react';
 import BeerPint from './BeerPint';
+import { playVictory } from '../../utils/soundEngine';
 
 const CONFETTI_PIECES = Array.from({ length: 24 }, (_, i) => ({
   left: `${(i * 41) % 100}%`,
@@ -10,6 +11,10 @@ const CONFETTI_PIECES = Array.from({ length: 24 }, (_, i) => ({
 }));
 
 export default function VictoryScreen({ room, onRematch, onBackToLobby, onExitHome }) {
+  useEffect(() => {
+    playVictory();
+  }, []);
+
   const teams = Object.values(room?.teams || {}).sort(
     (a, b) => Number(b.score || 0) - Number(a.score || 0)
   );

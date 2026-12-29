@@ -19,9 +19,11 @@ import {
   getBluffDeck,
   getBluffCardById,
   BLUFF_STARTER_CARDS,
+  CUSTOM_ONLY_THRESHOLD,
 } from '../../data/bluffStarterCards';
 import { drawUnique } from '../../utils/deckManager';
 import { setGameState, submitGameAction } from '../../firebase/roomService';
+import { playUrgentTick, playBuzzer, playReveal } from '../../utils/soundEngine';
 import RankingReview from '../shared/RankingReview';
 
 const DESCRIBE_SECONDS = 30;
@@ -37,7 +39,7 @@ export default function BluffHost({
   onCompleteRanking,
 }) {
   const uploadedCards = getUploadedMemeCards();
-  const hasUploaded = uploadedCards.length > 0;
+  const hasEnoughCustom = uploadedCards.length >= CUSTOM_ONLY_THRESHOLD;
 
   const [roundsTotal, setRoundsTotal] = useState(2);
   const [mixStartersWithUploads, setMixStartersWithUploads] = useState(false);
@@ -64,6 +66,7 @@ export default function BluffHost({
   const [revealSummary, setRevealSummary] = useState(null);
 
   const stageTransitionedRef = useRef('');
+  const lastUrgentSecRef = useRef(-1);
 
   const currentTeam = teams[teamIdx] || teams[0];
   const opponentTeams = teams.filter((t) => t.id !== currentTeam?.id);
@@ -317,6 +320,11 @@ export default function BluffHost({
     setScores(nextScores);
     setRevealSummary(summaryObj);
     setStage('reveal');
+    if (caughtByEveryone) {
+      playBuzzer();
+    } else {
+      playReveal();
+    }
 
     await setGameState(roomCode, {
       gameId: 'bluff-bancone',
@@ -356,8 +364,13 @@ export default function BluffHost({
     const id = setInterval(() => {
       const rem = Math.max(0, Math.ceil((timerEndsAt - Date.now()) / 1000));
       setSecondsLeft(rem);
+      if (rem > 0 && rem <= 5 && rem !== lastUrgentSecRef.current) {
+        lastUrgentSecRef.current = rem;
+        playUrgentTick();
+      }
       if (rem <= 0) {
         clearInterval(id);
+        playBuzzer();
         if (stage === 'describing') {
           startVotingStage();
         } else if (stage === 'voting') {
@@ -502,15 +515,11 @@ export default function BluffHost({
           <div className="mb-6 rounded-xl bg-[#1b2420] text-[#f3e9d2] border-2 border-[#1a1714] px-4 py-3 inline-flex flex-wrap items-center justify-center gap-3 font-pub-mono text-xs">
             <span className="inline-flex items-center gap-1.5 text-[#d97706] font-bold">
               <ImageIcon className="w-4 h-4" />
-              Mazzo pronto: {activeDeck.length} meme
+              Mazzo attuale: {uploadedCards.length} immagini custom in src/assets/memes/ +{' '}
+              {hasEnoughCustom && !mixStartersWithUploads ? 0 : BLUFF_STARTER_CARDS.length} card
+              starter ({activeDeck.length} totali)
             </span>
-            <span className="opacity-70">&bull;</span>
-            <span>
-              {hasUploaded
-                ? `${uploadedCards.length} immagini caricate in src/assets/memes/`
-                : `Fallback integrato attivo (${BLUFF_STARTER_CARDS.length} poster trash SVG)`}
-            </span>
-            {hasUploaded && (
+            {hasEnoughCustom && (
               <label className="inline-flex items-center gap-1.5 cursor-pointer bg-[#111915] px-2.5 py-1 rounded border border-[#d4c5a3]/40">
                 <input
                   type="checkbox"

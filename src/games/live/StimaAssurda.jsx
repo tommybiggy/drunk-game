@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { HelpCircle, Eye, ArrowRight, Sparkles } from 'lucide-react';
 import stimaData from '../../data/stima.json';
 import { drawMultipleUnique } from '../../utils/deckManager';
+import { playTick, playReveal } from '../../utils/soundEngine';
 import RankingReview from '../shared/RankingReview';
 
 const TOTAL_QUESTIONS = 5;
@@ -84,8 +85,10 @@ export default function StimaAssurda({
       if (step >= steps) {
         setDisplayAnswer(target);
         setStage('revealed');
+        playReveal();
         clearInterval(interval);
       } else {
+        if (step % 2 === 0) playTick();
         const ratio = step / steps;
         const jitter = (Math.random() - 0.5) * Math.max(2, target * 0.25) * (1 - ratio);
         const val = Math.max(0, Math.round(target * ratio + jitter));
