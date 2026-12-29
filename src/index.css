@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #111915;
+    color: #f3e9d2;
+    font-family: 'Work Sans', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* ============================================================================
+ * PUB VINTAGE / CARTA & LAVAGNA — TEXTURE & DETTAGLI TATTILI
+ * ============================================================================ */
+
+/* Sfondo lavagna/legno bottiglia con grana SVG discreta (zero blur/neon) */
+.pub-chalkboard {
+  background-color: var(--phase-bg, #111915);
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      90deg,
+      rgba(212, 197, 163, 0.025) 0px,
+      rgba(212, 197, 163, 0.025) 1px,
+      transparent 1px,
+      transparent 44px
+    );
+}
+
+/* Effetto carta calda da sottobicchiere / menu */
+.paper-card {
+  background-color: #f3e9d2;
+  color: #1a1714;
+  border: 3px solid #1a1714;
+  box-shadow: 6px 6px 0px #0a0d0b;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+.paper-card-soft {
+  background-color: #ebe0c5;
+  color: #1a1714;
+  border: 2px solid #1a1714;
+  box-shadow: 4px 4px 0px #0a0d0b;
+}
+
+/* Pannello secondario scuro lavagna con bordo ottone/crema */
+.board-panel {
+  background-color: var(--phase-panel, #1b2420);
+  color: #f3e9d2;
+  border: 2px solid var(--phase-border, #d4c5a3);
+  box-shadow: 5px 5px 0px #0a0d0b;
+}
+
+/* Cornice interna da sottobicchiere / menu */
+.coaster-frame {
+  position: relative;
+}
+.coaster-frame::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1.5px dashed rgba(26, 23, 20, 0.28);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Timbro d'inchiostro vintage */
+.vintage-stamp {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 2px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: -4px;
+  transform: rotate(-2deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Pulsanti tattili con pressione a stampa */
+.btn-print {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 2px solid #1a1714;
+  box-shadow: 4px 4px 0px #0a0d0b;
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+}
+
+.btn-print:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #0a0d0b;
+}
+
+.btn-print:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #0a0d0b;
+}
+
+.font-pub-title {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-pub-label {
+  font-family: 'Oswald', Arial Narrow, sans-serif;
+  letter-spacing: 0.07em;
+}
+
+.font-pub-mono {
+  font-family: 'Space Mono', Consolas, monospace;
+}
+
+/* Scrollbar vintage scura */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111915;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3d4d44;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b08968;
+}
+
+/* Bollicine leggere dentro la pinta illustrata */
+@keyframes vintageBubbleRise {
+  0% {
+    transform: translateY(0px);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.78;
+  }
+  82% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-170px);
+    opacity: 0;
+  }
+}
+
+.vintage-bubble {
+  animation: vintageBubbleRise var(--dur, 3.6s) ease-in infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes foamGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.vintage-foam {
+  animation: foamGentle 3.2s ease-in-out infinite;
+}

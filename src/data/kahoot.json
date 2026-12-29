@@ -1,0 +1,235 @@
+[
+  {
+    "category": "Geografia",
+    "question": "Qual è la capitale dell'Australia?",
+    "options": ["Sydney", "Melbourne", "Canberra", "Brisbane"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Storia",
+    "question": "In quale anno è caduto il Muro di Berlino?",
+    "options": ["1985", "1989", "1991", "1993"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Scienza",
+    "question": "Quale pianeta del Sistema Solare è famoso per avere il maggior numero di lune conosciute?",
+    "options": ["Giove", "Saturno", "Urano", "Nettuno"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Cinema",
+    "question": "Chi ha diretto il film cult 'Pulp Fiction' del 1994?",
+    "options": ["Martin Scorsese", "Guy Ritchie", "Quentin Tarantino", "Christopher Nolan"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Sport",
+    "question": "Quanti giocatori di una stessa squadra sono contemporaneamente in campo in una partita di pallavolo?",
+    "options": ["5", "6", "7", "8"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Musica",
+    "question": "Quale band ha pubblicato lo storico album 'The Dark Side of the Moon'?",
+    "options": ["Led Zeppelin", "Queen", "Pink Floyd", "The Rolling Stones"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Italia",
+    "question": "Quale regione italiana è la più estesa per superficie?",
+    "options": ["Piemonte", "Sardegna", "Lombardia", "Sicilia"],
+    "correctIndex": 3
+  },
+  {
+    "category": "Scienza",
+    "question": "Qual è il simbolo chimico dell'oro nella tavola periodica?",
+    "options": ["Ag", "Or", "Au", "Gd"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Storia",
+    "question": "Quale imperatore romano fece costruire il Colosseo (Anfiteatro Flavio)?",
+    "options": ["Nerone", "Vespasiano", "Giulio Cesare", "Adriano"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Geografia",
+    "question": "Quale fiume attraversa la città di Budapest dividendola in Buda e Pest?",
+    "options": ["Reno", "Elba", "Danubio", "Senna"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Cultura Pop",
+    "question": "In 'Harry Potter', qual è il nome del gufo bianco di Harry?",
+    "options": ["Crosta", "Edvige", "Fanny", "Errol"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Cucina & Bar",
+    "question": "Da quale pianta si ricava tradizionalmente la vera Tequila messicana?",
+    "options": ["Canna da zucchero", "Agave blu", "Mais bianco", "Cactus Saguaro"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Sport",
+    "question": "In quale città si sono svolti i Giochi Olimpici estivi del 2016?",
+    "options": ["Londra", "Pechino", "Rio de Janeiro", "Tokyo"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Arte",
+    "question": "In quale museo è custodito il celebre dipinto 'La notte stellata' di Vincent van Gogh?",
+    "options": ["Louvre di Parigi", "MoMA di New York", "Prado di Madrid", "Uffizi di Firenze"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Scienza",
+    "question": "Quante ossa compongono approssimativamente lo scheletro di un essere umano adulto?",
+    "options": ["186", "206", "236", "256"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Musica",
+    "question": "Con quale canzone i Måneskin hanno vinto l'Eurovision Song Contest nel 2021?",
+    "options": ["Torna a casa", "Coraline", "Zitti e buoni", "Beggin'"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Geografia",
+    "question": "Qual è il Paese più piccolo del mondo per superficie?",
+    "options": ["San Marino", "Principato di Monaco", "Città del Vaticano", "Liechtenstein"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Cinema",
+    "question": "Quale attore interpreta Tony Stark / Iron Man nel Marvel Cinematic Universe?",
+    "options": ["Chris Evans", "Robert Downey Jr.", "Mark Ruffalo", "Benedict Cumberbatch"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Storia",
+    "question": "Chi era il comandante della spedizione dei Mille del 1860?",
+    "options": ["Camillo Cavour", "Giuseppe Mazzini", "Giuseppe Garibaldi", "Vittorio Emanuele II"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Curiosità",
+    "question": "Quanti cuori possiede un polpo?",
+    "options": ["1", "2", "3", "4"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Sport",
+    "question": "Quale nazionale ha vinto i Mondiali di calcio del 2010 in Sudafrica?",
+    "options": ["Germania", "Spagna", "Olanda", "Brasile"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Italia",
+    "question": "Qual è il lago più grande d'Italia per superficie?",
+    "options": ["Lago di Como", "Lago Maggiore", "Lago di Garda", "Lago Trasimeno"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Scienza",
+    "question": "Quale gas costituisce circa il 78% dell'atmosfera terrestre?",
+    "options": ["Ossigeno", "Azoto", "Anidride carbonica", "Argon"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Cucina & Bar",
+    "question": "Quali sono i tre ingredienti alcolici classici di un cocktail Negroni?",
+    "options": [
+      "Vodka, Campari e Vermouth",
+      "Gin, Campari e Vermouth rosso",
+      "Rum, Aperol e Prosecco",
+      "Gin, Triple Sec e Limone"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "category": "Letteratura",
+    "question": "Chi ha scritto il romanzo distopico '1984'?",
+    "options": ["Aldous Huxley", "Ray Bradbury", "George Orwell", "Isaac Asimov"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Geografia",
+    "question": "Quale catena montuosa separa geograficamente l'Europa dall'Asia in Russia?",
+    "options": ["Carpazi", "Monti Urali", "Caucaso", "Alpi Scandinave"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Cinema",
+    "question": "Quale film italiano ha vinto l'Oscar come miglior film straniero nel 1999 con Roberto Benigni?",
+    "options": ["Nuovo Cinema Paradiso", "La grande bellezza", "La vita è bella", "Il postino"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Musica",
+    "question": "Quante corde ha normalmente una chitarra classica standard?",
+    "options": ["4", "5", "6", "8"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Curiosità",
+    "question": "Qual è il metallo che si trova allo stato liquido a temperatura ambiente?",
+    "options": ["Piombo", "Mercurio", "Zinco", "Alluminio"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Storia",
+    "question": "In quale anno l'uomo è sbarcato per la prima volta sulla Luna con l'Apollo 11?",
+    "options": ["1965", "1967", "1969", "1971"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Sport",
+    "question": "Quanti anelli compongono il simbolo ufficiale delle Olimpiadi?",
+    "options": ["4", "5", "6", "7"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Cultura Pop",
+    "question": "Quale azienda giapponese ha creato la console PlayStation?",
+    "options": ["Nintendo", "Sega", "Sony", "Panasonic"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Geografia",
+    "question": "In quale continente si trova lo Stato del Suriname?",
+    "options": ["Africa", "Asia", "America del Sud", "Oceania"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Cucina & Bar",
+    "question": "Quale formaggio è tradizionalmente usato nella ricetta originale della pasta alla Carbonara?",
+    "options": ["Gorgonzola", "Pecorino Romano", "Fontina", "Taleggio"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Scienza",
+    "question": "Qual è l'animale terrestre più veloce al mondo sulla breve distanza?",
+    "options": ["Leone", "Ghepardo", "Antilope", "Levriero"],
+    "correctIndex": 1
+  },
+  {
+    "category": "Italia",
+    "question": "In quale città italiana si trova la celebre Fontana di Trevi?",
+    "options": ["Firenze", "Venezia", "Roma", "Napoli"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Musica",
+    "question": "Quale cantante è universalmente conosciuto come il 'Re del Pop'?",
+    "options": ["Elvis Presley", "Prince", "Michael Jackson", "Freddie Mercury"],
+    "correctIndex": 2
+  },
+  {
+    "category": "Curiosità",
+    "question": "Quanti minuti dura un tempo regolamentare in una partita di calcio professionistico?",
+    "options": ["35 minuti", "40 minuti", "45 minuti", "50 minuti"],
+    "correctIndex": 2
+  }
+]
