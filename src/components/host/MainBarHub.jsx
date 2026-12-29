@@ -79,9 +79,9 @@ export default function MainBarHub({
   };
 
   return (
-    <div className="min-h-screen flex flex-col px-5 py-5 lg:px-8 lg:py-6 max-w-[1680px] mx-auto">
+    <div className="min-h-[calc(100vh-44px)] flex flex-col px-4 py-3 lg:px-7 lg:py-4 pb-12 max-w-[1680px] mx-auto">
       {/* Header Lavagna del Bar */}
-      <header className="flex flex-wrap items-center justify-between gap-4 mb-5 pb-4 border-b-2 border-[#d4c5a3]/30">
+      <header className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b-2 border-[#d4c5a3]/30">
         <div className="flex items-center gap-4">
           <div
             className="w-14 h-14 rounded-xl border-[3px] border-[#1a1714] shadow-print-sm flex items-center justify-center shrink-0"
@@ -237,7 +237,7 @@ export default function MainBarHub({
       </main>
 
       {/* Console del Barista */}
-      <footer className="mt-6 pt-4 border-t-2 border-[#d4c5a3]/30 flex flex-wrap items-center justify-between gap-3">
+      <footer className="mt-4 pt-3 border-t-2 border-[#d4c5a3]/30 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           {/* Regia Automatica: 🎲 PROSSIMA SFIDA CONSIGLIATA */}
           <button

@@ -13,6 +13,7 @@ import {
   Plus,
 } from 'lucide-react';
 import { normalizeTeams, normalizePlayers } from '../../utils/roomUtils';
+import TeamRosterEditor from './TeamRosterEditor';
 
 /**
  * Modale Non Distruttivo "Dispositivi / QR" apribile in qualsiasi momento durante
@@ -22,6 +23,7 @@ import { normalizeTeams, normalizePlayers } from '../../utils/roomUtils';
 export default function DevicesModal({
   room,
   onClose,
+  onUpdateRoster,
   onMovePlayer,
   onRemovePlayer,
   onQuickAddPlayer,
@@ -198,8 +200,8 @@ export default function DevicesModal({
               </div>
             </div>
 
-            {/* Lista squadre & giocatori */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[340px] overflow-y-auto pr-1">
+            {/* Lista squadre con Anagrafica PC & Telefoni Collegati */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[420px] overflow-y-auto pr-1">
               {teams.map((team) => (
                 <div
                   key={team.id}
@@ -218,47 +220,13 @@ export default function DevicesModal({
                     )}
                   </div>
 
-                  {team.players.length === 0 ? (
-                    <p className="font-pub-mono text-[11px] text-[#1a1714]/55 italic">
-                      Nessun giocatore
-                    </p>
-                  ) : (
-                    <div className="space-y-1.5">
-                      {team.players.map((p) => (
-                        <div
-                          key={p.id}
-                          className="flex items-center justify-between gap-1.5 bg-white border border-[#1a1714]/30 rounded px-2 py-1"
-                        >
-                          <span className="font-pub-mono text-xs font-bold text-[#1a1714] truncate">
-                            {p.nickname}
-                          </span>
-                          <div className="flex items-center gap-1 shrink-0">
-                            {teams.length > 1 && (
-                              <select
-                                value={p.teamId}
-                                onChange={(e) => onMovePlayer(p.id, e.target.value)}
-                                className="text-[10px] font-pub-mono bg-[#f3e9d2] border border-[#1a1714]/40 rounded px-1 py-0.5 text-[#1a1714]"
-                              >
-                                {teams.map((opt) => (
-                                  <option key={opt.id} value={opt.id}>
-                                    → {opt.name}
-                                  </option>
-                                ))}
-                              </select>
-                            )}
-                            <button
-                              type="button"
-                              onClick={() => onRemovePlayer(p.id)}
-                              className="p-0.5 rounded text-[#c83e2b] hover:bg-[#c83e2b] hover:text-[#f3e9d2]"
-                              title="Rimuovi"
-                            >
-                              <X className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                  <TeamRosterEditor
+                    team={team}
+                    allTeams={teams}
+                    onUpdateRoster={onUpdateRoster}
+                    onMoveDevice={onMovePlayer}
+                    onRemoveDevice={onRemovePlayer}
+                  />
                 </div>
               ))}
             </div>

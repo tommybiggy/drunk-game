@@ -52,8 +52,8 @@ export default function HomeScreen({
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-5 py-8">
-      <div className="w-full max-w-5xl paper-card coaster-frame rounded-2xl p-6 sm:p-10 text-center relative">
+    <div className="min-h-[calc(100vh-44px)] flex flex-col items-center justify-center px-4 py-4 pb-12">
+      <div className="w-full max-w-5xl paper-card coaster-frame rounded-2xl p-5 sm:p-7 text-center relative">
         {/* Timbro 18+ in alto a destra */}
         <div className="absolute top-4 right-4 sm:top-6 sm:right-7">
           <span className="vintage-stamp text-[#c83e2b] px-3 py-1 text-xs sm:text-sm bg-[#f3e9d2]">
@@ -84,7 +84,7 @@ export default function HomeScreen({
         </div>
 
         {/* Pannello di Stato Live della Stanza Attiva */}
-        <div className="my-6 rounded-xl bg-[#1b2420] text-[#f3e9d2] border-[3px] border-[#1a1714] shadow-print-sm p-4 sm:p-5 text-left">
+        <div className="my-4 rounded-xl bg-[#1b2420] text-[#f3e9d2] border-[3px] border-[#1a1714] shadow-print-sm p-3.5 sm:p-4 text-left">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-4 sm:gap-6">
               <div>
@@ -196,33 +196,33 @@ export default function HomeScreen({
         )}
 
         {/* 3 PULSANTI PRINCIPALI */}
-        <div className="space-y-4 max-w-3xl mx-auto">
+        <div className="space-y-3 max-w-3xl mx-auto">
           {/* 1. PRIMARIO: COLLEGA DISPOSITIVI & SQUADRE */}
           <button
             type="button"
             disabled={loading}
             onClick={onOpenDevices}
-            className="w-full btn-print rounded-xl bg-[#d97706] hover:bg-[#c56a05] text-[#1a1714] px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 disabled:opacity-50"
+            className="w-full btn-print rounded-xl bg-[#d97706] hover:bg-[#c56a05] text-[#1a1714] px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 disabled:opacity-50"
           >
-            <span className="inline-flex items-center gap-3 text-2xl sm:text-3xl font-bold leading-none">
-              <Smartphone className="w-8 h-8 shrink-0" />
+            <span className="inline-flex items-center gap-3 text-xl sm:text-2xl font-bold leading-none">
+              <Smartphone className="w-7 h-7 shrink-0" />
               1. COLLEGA DISPOSITIVI &amp; SQUADRE
             </span>
-            <span className="font-pub-mono text-xs font-bold uppercase px-3 py-1.5 rounded-lg bg-[#1a1714] text-[#f3e9d2]">
-              QR Code &bull; 2–4 Squadre &bull; Manichini
+            <span className="font-pub-mono text-xs font-bold uppercase px-3 py-1 rounded-lg bg-[#1a1714] text-[#f3e9d2]">
+              QR Code &bull; Giocatori PC &bull; 2–4 Squadre
             </span>
           </button>
 
           {/* 2 & 3: MODALITÀ PROVA + AVVIA PARTITA VERA */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <button
               type="button"
               disabled={loading}
               onClick={handleSandboxClick}
-              className="btn-print rounded-xl bg-[#1b2420] hover:bg-[#26382f] text-[#f3e9d2] px-6 py-5 flex flex-col items-center justify-center gap-1.5 disabled:opacity-50"
+              className="btn-print rounded-xl bg-[#1b2420] hover:bg-[#26382f] text-[#f3e9d2] px-5 py-4 flex flex-col items-center justify-center gap-1 disabled:opacity-50"
             >
-              <span className="inline-flex items-center gap-2.5 text-2xl sm:text-3xl font-bold leading-none">
-                <FlaskConical className="w-7 h-7 text-[#d97706]" />
+              <span className="inline-flex items-center gap-2.5 text-xl sm:text-2xl font-bold leading-none">
+                <FlaskConical className="w-6 h-6 text-[#d97706]" />
                 MODALITÀ PROVA
               </span>
               <span className="font-sans normal-case tracking-normal text-xs sm:text-sm text-[#d4c5a3]">
@@ -234,10 +234,10 @@ export default function HomeScreen({
               type="button"
               disabled={loading}
               onClick={handleRealMatchClick}
-              className="btn-print rounded-xl bg-[#2f6f46] hover:bg-[#265a38] text-[#f3e9d2] px-6 py-5 flex flex-col items-center justify-center gap-1.5 disabled:opacity-50"
+              className="btn-print rounded-xl bg-[#2f6f46] hover:bg-[#265a38] text-[#f3e9d2] px-5 py-4 flex flex-col items-center justify-center gap-1 disabled:opacity-50"
             >
-              <span className="inline-flex items-center gap-2.5 text-2xl sm:text-3xl font-bold leading-none">
-                <Play className="w-7 h-7 fill-current text-[#f3e9d2]" />
+              <span className="inline-flex items-center gap-2.5 text-xl sm:text-2xl font-bold leading-none">
+                <Play className="w-6 h-6 fill-current text-[#f3e9d2]" />
                 AVVIA PARTITA VERA
               </span>
               <span className="font-sans normal-case tracking-normal text-xs sm:text-sm text-[#f3e9d2]/85">

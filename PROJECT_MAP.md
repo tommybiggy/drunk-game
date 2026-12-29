@@ -43,7 +43,7 @@
 - **Flusso a Stanza Unica Persistente:**
   - All'avvio l'Host crea o recupera da `sessionStorage` una singola stanza condivisa tra **Home**, **1. Collega Dispositivi & Squadre**, **Modalità Prova (Sandbox)** e **Partita Vera**.
   - Pulsante **📱 Dispositivi / QR (N connessi)** sempre visibile nella barra superiore (`MainBarHub`, `SandboxBar`, `GameRouter`) per aprire il modale non distruttivo (`DevicesModal.jsx`) senza interrompere il gioco né azzerare pinte/prove; i ritardatari che scansionano il QR entrano subito agganciando la prova attiva.
-- **Squadre & Manichini:** 2–4 squadre personalizzabili (nomi, colori, spostamento/rimozione giocatori) + **Squadre Manichino (bot)** reali su Firebase per testare con 1–2 telefoni.
+- **Squadre, Roster Manuale dal PC ("1 Telefono per Squadra") & Manichini:** 2–4 squadre personalizzabili (nomi, colori, **anagrafica giocatori `roster` dal PC** con contatore `- / +` da 1 a 8 e nomi modificabili live sia in Lobby sia nel modale `📱 Dispositivi / QR`), con conteggio separato dei telefoni collegati (`deviceCount`). Quando un giocatore entra da QR, il nickname viene aggiunto automaticamente al `roster`. Nelle sfide Con Telefono qualsiasi smartphone della squadra di turno si sblocca con l'intestazione *"📱 Passa il telefono a: [Nome]"*. + **Squadre Manichino (bot)** reali su Firebase.
 - **Durata & Pinte Animate SVG:** `1 ora = 100 cl`, `1 ora e 30 = 150 cl`, `2 ore = 200 cl`, `2 ore e 30 = 250 cl`. Al raggiungimento del `100%` scatta `VictoryScreen`. Fasi automatiche sulla `%` della squadra in testa (`0–33%` / `33–66%` / `66–100%`).
 - **Contratto Unico Minigiochi (`GameRouter.jsx`):**
   - `onCompleteRanking(orderedTeamIds, summary)` → assegna punti podio + apre penitenze in Partita Vera; mostra riepilogo + anteprima penitenze con *Rigioca Prova* in Sandbox.
@@ -72,7 +72,7 @@
   - `gameRules.js` — Durate, fasi vintage, tabelle podio, matrice penitenze, `rollPenalty`, 8 eventi del barista.
   - `gamesRegistry.js` — Registro centrale delle 11 prove (metadata, `status`, `component` Host e `playerComponent` Smartphone).
 - **`src/utils/`:**
-  - `roomUtils.js` — `normalizeTeams`, `normalizePlayers`, `getRealPlayersCount` (normalizza mappe/campi undefined di Firebase).
+  - `roomUtils.js` — `normalizeTeams` (unisce `roster` manuale PC + `connectedDevices`, espone `players`, `rosterNames`, `deviceCount`), `normalizePlayers`, `normalizeRosterArray`, `getRealPlayersCount`.
   - `deckManager.js` — Pescaggio casuale senza ripetizioni persistito su `sessionStorage` per tutta la serata (`drawUnique`, `drawMultipleUnique`).
   - `soundEngine.js` — Motore audio sintetizzato da pub via Web Audio API nativa (12 effetti: click, versata birra, tick/urgentTick, buzzer, dartThrow, balloonPop, explosion, sabotage, rouletteTick, reveal, victory).
   - `nightDirector.js` — Regia automatica 50/50 Telefono/Dal Vivo + slot speciali ogni 2–3 round (`pickRecommendedNextAction`).
@@ -82,8 +82,7 @@
 - **`src/components/host/`:**
   - `HostUtilityBar.jsx` & `MidnightOverlay.jsx` — Barra proiettore fissa (Audio ON/OFF + volume, Schermo Intero, 🥂 Mezzanotte) e overlay non distruttivo countdown/brindisi di Capodanno.
   - `HomeScreen.jsx` — Home unificata con stato live stanza + 3 azioni (*Collega Dispositivi*, *Modalità Prova*, *Avvia Partita Vera* con scelta durata).
-  - `Lobby.jsx` — Schermata *Collega Dispositivi & Squadre* (QR, URL base, 2–4 squadre, sposta/rimuovi giocatori, manichini).
-  - `DevicesModal.jsx` — Modale non distruttivo *📱 Dispositivi / QR* apribile in qualsiasi momento durante il gioco.
+  - `Lobby.jsx`, `DevicesModal.jsx` & `TeamRosterEditor.jsx` — Schermata *Collega Dispositivi & Squadre*, modale live non distruttivo *📱 Dispositivi / QR* e editor anagrafica `roster` dal PC (`- / +` 1–8 nomi + badge telefoni collegati).
   - `MainBarHub.jsx` — Hub Partita Vera (*Il Bancone*) con pinte, **🎲 PROSSIMA SFIDA CONSIGLIATA**, menu sfide con badge `Nx`, eventi barista, simula podio.
   - `BeerPint.jsx` — Pinta illustrata SVG vintage con base spessa, tacche `25/50/75/100%`, bollicine e schiuma.
   - `SandboxBar.jsx` & `SandboxHub.jsx` — Barra fissa (Fase 1/2/3, Dispositivi/QR, Torna al Menu Prove, Home) e catalogo test prove.
@@ -108,9 +107,9 @@
 
 | # | ID Esatto | Nome | Categoria | Stato | Note Tecniche |
 | :- | :-- | :-- | :-- | :-- | :-- |
-| 1 | `cronometro-cieco` | Il Cronometro Cieco | `live` | `ready` | Timer scompare a `3.00s` ("AL BUIO!"), Spazio = AVVIA/STOP, range scalato per fase |
-| 2 | `mimo-retrobottega` | Scena da Retrobottega (Mimo 18+) | `live` | `ready` | 60s/squadra, **96 situazioni** `mimo.json` (`32×3` fasi), 2 passi gratis + cooldown 2s + SFX |
-| 3 | `telepatia-holy-sheep` | Telepatia da Sbronzi (Holy Sheep) | `live` | `ready` | 2 round/squadra, **64 spunti** `holysheep.json`, gettoni `+3/+2/+1/0 pt` |
+| 1 | `cronometro-cieco` | Il Cronometro Cieco | `live` | `ready` | Turni dinamici su `maxPlayers` (`Tutti i giocatori` con scarto medio equo vs `Veloce 1 turno`), chiama `[Nome] — [Squadra]`, timer al buio a `3.00s`, Spazio = AVVIA/STOP |
+| 2 | `mimo-retrobottega` | Scena da Retrobottega (Mimo 18+) | `live` | `ready` | 60s/turno, selettore `1 turno` / `Tutti i giocatori`, chiama `Al mimo: [Nome]` dal roster, **96 situazioni** `mimo.json` (`32×3` fasi), 2 passi gratis + cooldown 2s + SFX |
+| 3 | `telepatia-holy-sheep` | Telepatia da Sbronzi (Holy Sheep) | `live` | `ready` | 2 round/squadra, suggerisce a schermo la `Coppia: [Nome 1] & [Nome 2]` ruotata dal roster, **64 spunti** `holysheep.json`, gettoni `+3/+2/+1/0 pt` |
 | 4 | `campo-minato` | Campo Minato al Bancone | `live` | `ready` | 3 round (+ spareggio), **54 categorie** `campominato.json`, timer opzionale 10s, pannello Mina Esplosa + SFX esplosione |
 | 5 | `stima-assurda` | Stima Assurda | `live` | `ready` | 5 domande da **62 voci** `stima.json`, reveal animato + `funFact` + SFX |
 | 6 | `chi-offre-di-piu` | Chi Offre di Più | `intermezzo` | `ready` | Canvas 18s procedurale (`-15..+30 cl`, ~32% rischio negativo), asta live, SFX reveal/buzzer, `onCompleteDirectPoints` |
@@ -124,11 +123,11 @@
 
 ## 6. Changelog Recente
 
+- **2026-12-29** — Fix scroll trackpad/rotellina e Fullscreen (`overflow-x: clip`, `:fullscreen { overflow-y: auto }`, rimosso `HostUtilityBar` da PlayerApp, layout Host compattati con `pb-12`), introdotta anagrafica `roster` manuale dal PC (`TeamRosterEditor.jsx`, modalità 1 telefono/squadra con sblocco condiviso *"Passa il telefono a: [Nome]"*) e turni dinamici per giocatori in `CronometroCieco` (scarto medio), `MimoRetrobottega` e `TelepatiaHolySheep`.
 - **2026-12-29** — Configurato Firebase Realtime Database reale (`drunk-game-9e2e0`, `europe-west1`) in `src/firebase/config.js`: Modalità Demo Locale disattivata e sync live multi-dispositivo attiva su PC + smartphone.
 - **2026-12-29 (v1.0 Completa)** — Espansi tutti i database JSON a **559 voci totali** (Kahoot 125, Mimo 96, Scarabocchio 96, Holy Sheep 64, Campo Minato 54, Stima 62, Roulette 40, Eventi Barista 22) con `deckManager` persistito in `sessionStorage`, creato motore audio Web Audio (`soundEngine.js`), Regia Automatica 50/50 (`nightDirector.js`), barra proiettore (Audio/Volume, Schermo Intero, 🥂 Mezzanotte) e polish mobile anti-overscroll.
 - **2026-12-29** — Implementate le ultime 2 Sfide Con Telefono (`Scarabocchio sul Tovagliolo` con tela live + 3 sabotaggi e `Bluff da Bancone: Meme 18+` con archivio automatico `src/assets/memes/` + 16 card starter SVG): tutte le 11 prove ora sono `ready`!
 - **2026-12-29** — Salvato URL pubblico Vercel (`https://drunk-game-psi.vercel.app`) in `PROJECT_MAP.md` e `AGENTS.md`.
-- **2026-12-29** — Creati `PROJECT_MAP.md`, `vercel.json`, regole permanenti di deploy automatico in `AGENTS.md` e primo push su GitHub (`main`).
 
 ---
 

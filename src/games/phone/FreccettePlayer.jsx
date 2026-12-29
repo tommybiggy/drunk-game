@@ -23,14 +23,9 @@ export default function FreccettePlayer({ room, roomCode, session, teams = [] })
   }
 
   const myTeam = teams.find((t) => t.id === session.teamId);
-  const myTeamRealPlayers = (myTeam?.players || []).filter((p) => !p.isDummy);
 
-  // È il mio turno se: sono il giocatore estratto OPPURE è il turno della mia squadra con 1 solo telefono collegato
-  const isMyTurn =
-    gs.activeTeamId === session.teamId &&
-    (gs.activePlayerId === session.playerId ||
-      !gs.activePlayerId ||
-      myTeamRealPlayers.length <= 1);
+  // Modalità 1 telefono per squadra: qualsiasi telefono collegato alla squadra di turno si sblocca!
+  const isMyTurn = gs.activeTeamId === session.teamId;
 
   const isAiming = gs.stage === 'aim_x' || gs.stage === 'aim_y';
   const alreadySent = Boolean(gs.turnStepId && sentStepId === gs.turnStepId);
@@ -58,14 +53,14 @@ export default function FreccettePlayer({ room, roomCode, session, teams = [] })
     return (
       <div className="min-h-screen flex flex-col justify-between p-4 max-w-md mx-auto">
         <div className="paper-card rounded-2xl p-4 text-center">
-          <div className="flex items-center justify-between font-pub-mono text-xs font-bold text-[#7c5a37] mb-1">
+          <div className="flex items-center justify-between font-pub-mono text-xs font-bold text-[#7c5a37] mb-1.5">
             <span>GIRO {gs.roundNum}/{gs.roundsTotal}</span>
-            <span>TOCCA A TE!</span>
+            <span>{myTeam?.name}</span>
           </div>
-          <h1 className="font-pub-title font-black text-2xl text-[#1a1714]">
-            {session.nickname} &bull; {myTeam?.name}
-          </h1>
-          <p className="text-xs font-semibold text-[#1a1714]/75 mt-1">
+          <div className="rounded-xl bg-[#1a1714] text-[#fbbf24] px-3 py-2 font-pub-mono text-xs font-bold uppercase tracking-wide mb-1.5">
+            📱 Passa il telefono a: <span className="text-[#f3e9d2] text-sm">{gs.activePlayerName || session.nickname}</span>
+          </div>
+          <p className="text-xs font-semibold text-[#1a1714]/75">
             Guarda il proiettore e schiaccia al momento giusto!
           </p>
         </div>

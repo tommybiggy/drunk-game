@@ -206,10 +206,9 @@ export default function KahootHost({
   const answeredCount = Object.keys(currentAnswers).length;
   const allTeamsAnswered = teams.length > 0 && answeredCount >= teams.length;
 
-  const dummyTeamsPendingAnswer = teams.filter((t) => {
-    const hasReal = (t.players || []).some((p) => !p.isDummy);
-    return (t.isDummy || !hasReal) && !currentAnswers[t.id];
-  });
+  const dummyTeamsPendingAnswer = teams.filter(
+    (t) => (t.isDummy || (t.deviceCount ?? 0) === 0) && !currentAnswers[t.id]
+  );
 
   // Helper sync stato su Firebase
   const pushState = async (payload) => {

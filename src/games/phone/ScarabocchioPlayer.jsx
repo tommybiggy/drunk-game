@@ -41,14 +41,11 @@ export default function ScarabocchioPlayer({ room, roomCode, session, teams = []
   const lastTurnIdRef = useRef('');
 
   const myTeam = teams.find((t) => t.id === session.teamId);
-  const myTeamRealPlayers = (myTeam?.players || []).filter((p) => !p.isDummy);
 
   const isMyTeamDrawing = gs?.activeTeamId === session.teamId;
-  const isDrawer =
-    isMyTeamDrawing &&
-    (gs?.activePlayerId === session.playerId ||
-      !gs?.activePlayerId ||
-      myTeamRealPlayers.length <= 1);
+  // Modalità 1 telefono per squadra: qualsiasi telefono della squadra di turno si sblocca
+  // mostrando "Passa il telefono a: [Nome Giocatore]"
+  const isDrawer = isMyTeamDrawing;
 
   const turnId = gs?.turnId || '';
 
@@ -328,7 +325,7 @@ export default function ScarabocchioPlayer({ room, roomCode, session, teams = []
         {/* Header Parola Segreta */}
         <div className="paper-card rounded-2xl p-3 text-center">
           <div className="flex items-center justify-between font-pub-mono text-[11px] font-bold text-[#7c5a37] mb-1">
-            <span>DISEGNA TU! (GIRO {gs.roundNum}/{gs.roundsTotal})</span>
+            <span>📱 Passa il telefono a: <strong className="text-[#c83e2b]">{gs.activePlayerName || session.nickname}</strong></span>
             <span
               className={`px-2 py-0.5 rounded font-bold ${
                 secondsLeft <= 10 && !isReadyOnly

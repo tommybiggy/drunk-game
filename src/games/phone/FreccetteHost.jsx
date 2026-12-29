@@ -380,13 +380,13 @@ export default function FreccetteHost({
   const stepCounterRef = useRef(0);
 
   const currentTeam = teams[teamIdx] || teams[0];
-  const currentRealPlayers = (currentTeam?.players || []).filter((p) => !p.isDummy);
-  const needsDummyControl = Boolean(currentTeam?.isDummy || currentRealPlayers.length === 0);
+  const needsDummyControl = Boolean(
+    currentTeam?.isDummy || (currentTeam?.deviceCount ?? 0) === 0
+  );
 
-  // Helper per scegliere il giocatore di turno della squadra
+  // Helper per scegliere il giocatore di turno dal roster della squadra
   const pickThrowerForTeam = (team, cursorVal) => {
-    const reals = (team?.players || []).filter((p) => !p.isDummy);
-    const pool = reals.length > 0 ? reals : team?.players || [];
+    const pool = team?.players || [];
     if (pool.length === 0) {
       return { id: null, nickname: team?.name || 'Giocatore' };
     }
@@ -895,13 +895,10 @@ export default function FreccetteHost({
             </div>
 
             <h2 className="font-pub-title font-black text-3xl sm:text-4xl text-[#1a1714] leading-tight">
-              Tocca a {activeThrower.nickname}
+              Tocca a {activeThrower.nickname} ({currentTeam?.name})
             </h2>
-            <div
-              className="font-pub-label font-bold text-xl uppercase mt-0.5"
-              style={{ color: currentTeam?.color }}
-            >
-              Squadra {currentTeam?.name}
+            <div className="font-pub-mono text-xs font-bold uppercase text-[#c83e2b] mt-1">
+              📱 Passate il telefono a {activeThrower.nickname}!
             </div>
           </div>
 

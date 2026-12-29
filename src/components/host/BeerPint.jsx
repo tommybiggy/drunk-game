@@ -49,7 +49,7 @@ export default function BeerPint({
   return (
     <div
       className={`paper-card coaster-frame rounded-2xl flex flex-col items-center relative ${
-        compact ? 'p-4' : 'p-5 lg:p-6'
+        compact ? 'p-3.5' : 'p-4 lg:p-5'
       }`}
       style={{
         borderTopWidth: '8px',
@@ -90,7 +90,7 @@ export default function BeerPint({
       {/* Illustrazione SVG Pinta Pub Vintage */}
       <div
         className={`relative flex items-center justify-center z-10 ${
-          compact ? 'w-36 h-48' : 'w-48 h-64 xl:w-56 xl:h-72'
+          compact ? 'w-32 h-44' : 'w-40 h-52 xl:w-48 xl:h-64'
         }`}
       >
         <svg

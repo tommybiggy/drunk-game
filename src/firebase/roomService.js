@@ -9,7 +9,7 @@ import {
   rollPenalty,
   generateRoomCode,
 } from '../config/gameRules';
-import { normalizeTeams, normalizePlayers } from '../utils/roomUtils';
+import { normalizeTeams, normalizePlayers, normalizeRosterArray } from '../utils/roomUtils';
 
 /**
  * ============================================================================
@@ -125,6 +125,7 @@ export async function createRoom({
       order: idx,
       score: 0,
       isDummy: Boolean(team.isDummy),
+      roster: normalizeRosterArray(team.roster),
     };
   });
 
@@ -200,6 +201,7 @@ export async function startRealMatch(roomCode, durationId = '1h30') {
       order: idx,
       score: 0,
       isDummy: Boolean(t.isDummy),
+      roster: normalizeRosterArray(t.roster),
     };
   });
 
@@ -264,6 +266,10 @@ export async function updateRoomTeams(roomCode, teamsList) {
   teamsList.forEach((team, idx) => {
     validIds.add(team.id);
     const prev = room.teams?.[team.id];
+    const nextRoster =
+      team.roster !== undefined
+        ? normalizeRosterArray(team.roster)
+        : normalizeRosterArray(prev?.roster);
     teamsMap[team.id] = {
       id: team.id,
       name: team.name,
@@ -271,6 +277,7 @@ export async function updateRoomTeams(roomCode, teamsList) {
       order: idx,
       score: prev?.score || 0,
       isDummy: Boolean(team.isDummy ?? prev?.isDummy),
+      roster: nextRoster,
     };
   });
 
@@ -311,6 +318,32 @@ export async function ensureTwoTestTeams(roomCode) {
     });
   }
   return updateRoomTeams(roomCode, next);
+}
+
+/**
+ * Aggiorna manualmente l'elenco dei giocatori (roster) di una squadra dal PC centrale,
+ * senza toccare i dispositivi connessi né interrompere la partita.
+ */
+export async function updateTeamRoster(roomCode, teamId, rosterList = []) {
+  const room = await getRoom(roomCode);
+  if (!room || !room.teams?.[teamId]) return null;
+
+  const code = roomCode.toUpperCase();
+  const cleanRoster = normalizeRosterArray(rosterList).slice(0, 8);
+
+  if (!isFirebaseConfigured) {
+    const nextTeams = {
+      ...(room.teams || {}),
+      [teamId]: {
+        ...room.teams[teamId],
+        roster: cleanRoster,
+      },
+    };
+    return writeLocalRoom(code, { ...room, teams: nextTeams });
+  }
+
+  await set(ref(database, `rooms/${code}/teams/${teamId}/roster`), sanitize(cleanRoster));
+  return cleanRoster;
 }
 
 /**
@@ -384,6 +417,7 @@ export async function addDummyTeam(roomCode) {
     order: nextOrder,
     score: 0,
     isDummy: true,
+    roster: [...preset.players],
   };
 
   const nextTeams = { ...(room.teams || {}), [teamId]: newTeam };
@@ -442,6 +476,7 @@ export async function removeDummyTeams(roomCode) {
       order: idx,
       score: Number(t.score || 0),
       isDummy: false,
+      roster: normalizeRosterArray(t.roster),
     };
   });
 
@@ -515,11 +550,28 @@ export async function joinRoom({ roomCode, nickname, teamId, existingPlayerId = 
     joinedAt: Date.now(),
   };
 
+  // Aggiunge automaticamente il nickname al roster della squadra se non già presente
+  const targetTeam = room.teams?.[teamId];
+  const currentRoster = normalizeRosterArray(targetTeam?.roster);
+  const alreadyInRoster = currentRoster.some(
+    (name) => name.toLowerCase() === trimmedName.toLowerCase()
+  );
+  const nextRoster = alreadyInRoster ? currentRoster : [...currentRoster, trimmedName];
+
   if (!isFirebaseConfigured) {
     const nextPlayers = { ...(room.players || {}), [playerId]: playerObj };
-    writeLocalRoom(code, { ...room, players: nextPlayers });
+    const nextTeams = targetTeam
+      ? {
+          ...(room.teams || {}),
+          [teamId]: { ...targetTeam, roster: nextRoster },
+        }
+      : room.teams;
+    writeLocalRoom(code, { ...room, players: nextPlayers, teams: nextTeams });
   } else {
     await set(ref(database, `rooms/${code}/players/${playerId}`), sanitize(playerObj));
+    if (targetTeam && !alreadyInRoster) {
+      await set(ref(database, `rooms/${code}/teams/${teamId}/roster`), sanitize(nextRoster));
+    }
   }
 
   return playerObj;
@@ -598,8 +650,10 @@ export async function applyPodiumResult(
   if (!room) return null;
 
   const normalized = normalizeTeams(room);
+  const normalizedById = {};
   const teamsMap = {};
   normalized.forEach((t) => {
+    normalizedById[t.id] = t;
     teamsMap[t.id] = {
       id: t.id,
       name: t.name,
@@ -607,10 +661,10 @@ export async function applyPodiumResult(
       order: t.order,
       score: t.score,
       isDummy: t.isDummy,
+      roster: normalizeRosterArray(t.roster),
     };
   });
 
-  const playersList = normalizePlayers(room);
   const teamCount = orderedTeamIds.length;
   const table = getPodiumTable(teamCount, isLongGame);
 
@@ -649,7 +703,7 @@ export async function applyPodiumResult(
     });
 
     if (ruleRow.penalty) {
-      const teamPlayers = playersList.filter((p) => p.teamId === teamId);
+      const teamPlayers = normalizedById[teamId]?.players || [];
       penalties.push(
         rollPenalty({
           team,
@@ -722,6 +776,7 @@ export async function applyDirectPoints(
       order: team.order,
       score: nextScore,
       isDummy: team.isDummy,
+      roster: normalizeRosterArray(team.roster),
     };
 
     summaryRows.push({
@@ -804,6 +859,7 @@ export async function applyBaristaEventEffect(roomCode) {
       order: t.order,
       score: t.score,
       isDummy: t.isDummy,
+      roster: normalizeRosterArray(t.roster),
     };
   });
 
@@ -1007,6 +1063,7 @@ export async function resetRoomForRematch(roomCode, returnToHome = false) {
       order: idx,
       score: 0,
       isDummy: t.isDummy,
+      roster: normalizeRosterArray(t.roster),
     };
   });
 

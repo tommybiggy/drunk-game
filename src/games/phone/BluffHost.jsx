@@ -72,9 +72,8 @@ export default function BluffHost({
   const opponentTeams = teams.filter((t) => t.id !== currentTeam?.id);
   const actions = room?.gameActions || {};
 
-  const currentRealPlayers = (currentTeam?.players || []).filter((p) => !p.isDummy);
   const narratorNeedsDummyControl = Boolean(
-    currentTeam?.isDummy || currentRealPlayers.length === 0
+    currentTeam?.isDummy || (currentTeam?.deviceCount ?? 0) === 0
   );
 
   // Voti ricevuti per il turno corrente
@@ -88,10 +87,9 @@ export default function BluffHost({
   const allOpponentsVoted =
     opponentTeams.length > 0 && votedCount >= opponentTeams.length;
 
-  const dummyOpponentsPendingVote = opponentTeams.filter((t) => {
-    const hasReal = (t.players || []).some((p) => !p.isDummy);
-    return (t.isDummy || !hasReal) && !currentVotes[t.id];
-  });
+  const dummyOpponentsPendingVote = opponentTeams.filter(
+    (t) => (t.isDummy || (t.deviceCount ?? 0) === 0) && !currentVotes[t.id]
+  );
 
   const buildScoreboard = (scoreMap = scores) =>
     teams
@@ -104,8 +102,7 @@ export default function BluffHost({
       .sort((a, b) => b.points - a.points);
 
   const pickNarratorForTeam = (team, cursorVal) => {
-    const reals = (team?.players || []).filter((p) => !p.isDummy);
-    const pool = reals.length > 0 ? reals : team?.players || [];
+    const pool = team?.players || [];
     if (pool.length === 0) {
       return { id: null, nickname: team?.name || 'Narratore' };
     }
@@ -586,8 +583,8 @@ export default function BluffHost({
             {currentTeam?.name}
           </div>
 
-          <h2 className="font-pub-title font-black text-4xl sm:text-6xl text-[#1a1714] leading-none mb-4">
-            Tocca a {narrator.nickname}!
+          <h2 className="font-pub-title font-black text-4xl sm:text-5xl text-[#1a1714] leading-tight mb-4">
+            Tocca a {narrator.nickname} ({currentTeam?.name}) &mdash; Passate il telefono!
           </h2>
 
           {/* Busta sigillata vintage */}

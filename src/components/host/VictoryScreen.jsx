@@ -26,7 +26,7 @@ export default function VictoryScreen({ room, onRematch, onBackToLobby, onExitHo
   const winnerPlayers = players.filter((p) => p.teamId === winner.id);
 
   return (
-    <div className="min-h-screen relative overflow-hidden flex flex-col items-center justify-center px-6 py-10">
+    <div className="min-h-[calc(100vh-44px)] relative overflow-x-clip flex flex-col items-center justify-center px-5 py-6 pb-12">
       {/* Coriandoli vintage */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
         {CONFETTI_PIECES.map((c, idx) => (

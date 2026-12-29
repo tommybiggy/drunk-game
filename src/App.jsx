@@ -25,6 +25,7 @@ import {
   ensureTwoTestTeams,
   movePlayerToTeam,
   removePlayer,
+  updateTeamRoster,
   setSandboxPhase,
   triggerTestPenalty,
 } from './firebase/roomService';
@@ -200,7 +201,7 @@ function HostApp() {
 
   return (
     <div
-      className="min-h-screen pub-chalkboard transition-colors duration-500"
+      className="min-h-screen pb-12 pub-chalkboard transition-colors duration-500"
       style={getPhaseCssVars(activePhase)}
     >
       <HostUtilityBar onOpenMidnight={() => setShowMidnightOverlay(true)} />
@@ -245,6 +246,9 @@ function HostApp() {
         <Lobby
           room={room}
           onTeamsChange={(nextTeams) => runSafe(() => updateRoomTeams(room.code, nextTeams))}
+          onUpdateRoster={(tid, nextRoster) =>
+            runSafe(() => updateTeamRoster(room.code, tid, nextRoster))
+          }
           onAddDummyTeam={() => runSafe(() => addDummyTeam(room.code))}
           onRemoveDummyTeams={() => runSafe(() => removeDummyTeams(room.code))}
           onMovePlayer={(pid, tid) => runSafe(() => movePlayerToTeam(room.code, pid, tid))}
@@ -357,6 +361,9 @@ function HostApp() {
         <DevicesModal
           room={room}
           onClose={() => setShowDevicesModal(false)}
+          onUpdateRoster={(tid, nextRoster) =>
+            runSafe(() => updateTeamRoster(room.code, tid, nextRoster))
+          }
           onMovePlayer={(pid, tid) => runSafe(() => movePlayerToTeam(room.code, pid, tid))}
           onRemovePlayer={(pid) => runSafe(() => removePlayer(room.code, pid))}
           onQuickAddPlayer={({ nickname, teamId }) =>
@@ -488,10 +495,9 @@ function PlayerApp({ roomCode }) {
 
   return (
     <div
-      className="min-h-screen pub-chalkboard transition-colors duration-500"
+      className="min-h-screen pub-chalkboard player-mobile-shell transition-colors duration-500"
       style={getPhaseCssVars(activePhase)}
     >
-      <HostUtilityBar onOpenMidnight={() => setShowMidnightOverlay(true)} />
       <FirebaseBanner />
 
       {!session || !room ? (

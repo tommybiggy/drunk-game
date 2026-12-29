@@ -13,16 +13,35 @@ const OUTCOME_TOKENS = [
   { label: 'Fallito', points: 0, bg: 'bg-[#c83e2b] hover:bg-[#b13322] text-[#f3e9d2]' },
 ];
 
+function pickPairForRound(team, roundNumber) {
+  const roster = (team?.players || []).map((p) => p.nickname).filter(Boolean);
+  if (roster.length < 2) return null;
+  if (roster.length === 2) return [roster[0], roster[1]];
+  if (roster.length === 3) {
+    return roundNumber === 1 ? [roster[0], roster[1]] : [roster[1], roster[2]];
+  }
+  const offset = ((roundNumber - 1) * 2) % roster.length;
+  const first = roster[offset];
+  const second = roster[(offset + 1) % roster.length];
+  return [first, second];
+}
+
 export default function TelepatiaHolySheep({
   teams = [],
   doublePointsActive = false,
   onCompleteRanking,
 }) {
-  // Genera 2 giri completi: Giro 1 (tutte le squadre) + Giro 2 (tutte le squadre)
+  // Genera 2 giri completi con coppie suggerite dal roster della squadra
   const schedule = useMemo(() => {
     const list = [];
     for (let r = 1; r <= ROUNDS_PER_TEAM; r += 1) {
-      teams.forEach((team) => list.push({ round: r, team }));
+      teams.forEach((team) =>
+        list.push({
+          round: r,
+          team,
+          pair: pickPairForRound(team, r),
+        })
+      );
     }
     return list;
   }, [teams]);
@@ -89,11 +108,17 @@ export default function TelepatiaHolySheep({
             Una coppia si guarda negli occhi
           </div>
           <h2
-            className="font-pub-title font-black text-4xl sm:text-5xl leading-tight mb-4"
+            className="font-pub-title font-black text-4xl sm:text-5xl leading-tight mb-2"
             style={{ color: currentTurn.team.color }}
           >
             {currentTurn.team.name}
           </h2>
+
+          {currentTurn.pair && (
+            <div className="inline-block mb-4 px-4 py-1.5 rounded-xl bg-[#d97706] text-[#1a1714] border-2 border-[#1a1714] font-pub-mono font-bold text-base sm:text-lg">
+              👀 Coppia: {currentTurn.pair[0]} &amp; {currentTurn.pair[1]}
+            </div>
+          )}
 
           {/* Spunto estratto */}
           <div className="rounded-2xl bg-[#111915] border-[3px] border-[#1a1714] shadow-print-sm px-6 py-10 mb-4">

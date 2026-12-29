@@ -292,7 +292,7 @@ export default function GameRouter({
       onBack={onExitGame}
       backLabel={room?.isSandbox ? 'Torna al Menu Prove' : 'Torna al Bancone'}
     >
-      <div key={`${activeGameId}_${replayKey}`} className="py-3">
+      <div key={`${activeGameId}_${replayKey}`} className="py-2 pb-12">
         {/* Barra rapida in Partita Vera (in Sandbox c'è già SandboxBar con 📱 Dispositivi/QR) */}
         {!room?.isSandbox && (
           <div className="max-w-[1440px] mx-auto px-5 mb-3 flex flex-wrap items-center justify-between gap-3">

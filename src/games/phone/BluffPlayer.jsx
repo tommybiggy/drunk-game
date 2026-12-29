@@ -20,14 +20,10 @@ export default function BluffPlayer({ room, roomCode, session, teams = [] }) {
   const [submitting, setSubmitting] = useState(false);
 
   const myTeam = teams.find((t) => t.id === session.teamId);
-  const myTeamRealPlayers = (myTeam?.players || []).filter((p) => !p.isDummy);
 
   const isMyTeamTurn = gs?.activeTeamId === session.teamId;
-  const isNarrator =
-    isMyTeamTurn &&
-    (gs?.activePlayerId === session.playerId ||
-      !gs?.activePlayerId ||
-      myTeamRealPlayers.length <= 1);
+  // Modalità 1 telefono per squadra: qualsiasi telefono della squadra di turno si sblocca
+  const isNarrator = isMyTeamTurn;
 
   const turnId = gs?.turnId || '';
 
@@ -106,11 +102,14 @@ export default function BluffPlayer({ room, roomCode, session, teams = [] }) {
     return (
       <div className="min-h-screen flex flex-col justify-between p-4 max-w-md mx-auto gap-3">
         <div className="paper-card rounded-2xl p-4 text-center">
+          <div className="rounded-xl bg-[#1a1714] text-[#fbbf24] px-3 py-1.5 font-pub-mono text-xs font-bold uppercase mb-2">
+            📱 Passa il telefono a: <span className="text-[#f3e9d2] text-sm">{gs.activePlayerName || session.nickname}</span>
+          </div>
           <div className="font-pub-mono text-[11px] font-bold uppercase text-[#c83e2b] mb-1">
             SEGRETO &bull; NON MOSTRARE LO SCHERMO!
           </div>
           <h1 className="font-pub-title font-black text-2xl text-[#1a1714] leading-tight">
-            Ecco il tuo meme, {session.nickname}!
+            Ecco il tuo meme, {gs.activePlayerName || session.nickname}!
           </h1>
 
           {/* Immagine meme segreta */}
@@ -164,7 +163,7 @@ export default function BluffPlayer({ room, roomCode, session, teams = [] }) {
         <div className="min-h-screen flex flex-col justify-center p-4 max-w-md mx-auto gap-3">
           <div className="paper-card coaster-frame rounded-2xl p-5 text-center">
             <div className="flex items-center justify-between font-pub-mono text-xs font-bold text-[#7c5a37] mb-3">
-              <span>RACCONTA ORA!</span>
+              <span>📱 {gs.activePlayerName || session.nickname} RACCONTA!</span>
               <span className="px-2.5 py-0.5 rounded bg-[#1a1714] text-[#fbbf24]">
                 {secondsLeft}s
               </span>

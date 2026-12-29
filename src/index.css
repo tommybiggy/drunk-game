@@ -3,20 +3,39 @@
 @tailwind utilities;
 
 @layer base {
-  html,
+  html {
+    background-color: #111915;
+    overflow-y: auto;
+    overflow-x: clip;
+  }
+
   body {
     background-color: #111915;
     color: #f3e9d2;
     font-family: 'Work Sans', system-ui, sans-serif;
-    overflow-x: hidden;
-    max-width: 100vw;
-    overscroll-behavior-y: contain;
+    overflow-x: clip;
+    min-height: 100%;
   }
 
   button,
   [role='button'] {
     touch-action: manipulation;
   }
+}
+
+/* Garantisce lo scorrimento verticale col trackpad/rotellina anche a Schermo Intero */
+html:fullscreen,
+html:-webkit-full-screen,
+:fullscreen,
+:-webkit-full-screen {
+  overflow-y: auto !important;
+  overflow-x: clip !important;
+  height: 100%;
+}
+
+/* Anti pull-to-refresh solo sulla vista smartphone (Player) */
+.player-mobile-shell {
+  overscroll-behavior-y: contain;
 }
 
 /* ============================================================================

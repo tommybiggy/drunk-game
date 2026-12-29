@@ -80,8 +80,9 @@ export default function ScarabocchioHost({
   const lastUrgentSecRef = useRef(-1);
 
   const currentTeam = teams[teamIdx] || teams[0];
-  const currentRealPlayers = (currentTeam?.players || []).filter((p) => !p.isDummy);
-  const needsDummyControl = Boolean(currentTeam?.isDummy || currentRealPlayers.length === 0);
+  const needsDummyControl = Boolean(
+    currentTeam?.isDummy || (currentTeam?.deviceCount ?? 0) === 0
+  );
 
   // Strokes live da Firebase per questo turno
   const drawAction = turnId ? room?.gameActions?.[`draw_${turnId}`] : null;
@@ -110,8 +111,7 @@ export default function ScarabocchioHost({
       .sort((a, b) => b.points - a.points);
 
   const pickDrawerForTeam = (team, cursorVal) => {
-    const reals = (team?.players || []).filter((p) => !p.isDummy);
-    const pool = reals.length > 0 ? reals : team?.players || [];
+    const pool = team?.players || [];
     if (pool.length === 0) {
       return { id: null, nickname: team?.name || 'Disegnatore' };
     }
@@ -539,8 +539,8 @@ export default function ScarabocchioHost({
             {currentTeam?.name}
           </div>
 
-          <h2 className="font-pub-title font-black text-4xl sm:text-6xl text-[#1a1714] leading-none mb-3">
-            Tocca a {activeDrawer.nickname}!
+          <h2 className="font-pub-title font-black text-4xl sm:text-5xl text-[#1a1714] leading-tight mb-3">
+            Tocca a {activeDrawer.nickname} ({currentTeam?.name}) &mdash; Passate il telefono!
           </h2>
 
           <p className="text-base sm:text-lg font-semibold text-[#1a1714]/80 max-w-xl mx-auto mb-6">

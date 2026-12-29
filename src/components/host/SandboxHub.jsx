@@ -41,7 +41,7 @@ export default function SandboxHub({
   const activePhase = getPhaseById(room?.sandboxPhaseOverride || 1);
 
   return (
-    <div className="px-4 py-6 lg:px-8 max-w-[1640px] mx-auto space-y-6">
+    <div className="px-4 py-4 pb-12 lg:px-8 max-w-[1640px] mx-auto space-y-5">
       {/* Intestazione Modalità Prova */}
       <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#d4c5a3]/30 pb-4">
         <div>

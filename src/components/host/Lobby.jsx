@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { TEAM_COLOR_PALETTE, DEFAULT_TEAMS } from '../../config/gameRules';
 import { normalizeTeams, normalizePlayers } from '../../utils/roomUtils';
+import TeamRosterEditor from './TeamRosterEditor';
 
 /**
  * Schermata unificata "1. COLLEGA DISPOSITIVI & SQUADRE"
@@ -24,6 +25,7 @@ import { normalizeTeams, normalizePlayers } from '../../utils/roomUtils';
 export default function Lobby({
   room,
   onTeamsChange,
+  onUpdateRoster,
   onAddDummyTeam,
   onRemoveDummyTeams,
   onMovePlayer,
@@ -50,7 +52,12 @@ export default function Lobby({
     setLocalTeams(incoming);
   }, [
     room?.code,
-    normalizedTeams.map((t) => `${t.id}:${t.name}:${t.color}:${t.isDummy}`).join('|'),
+    normalizedTeams
+      .map(
+        (t) =>
+          `${t.id}:${t.name}:${t.color}:${t.isDummy}:${(t.rosterNames || []).join(',')}:${t.deviceCount}`
+      )
+      .join('|'),
   ]);
 
   const cleanBase = baseQrUrl.trim().replace(/\?.*$/, '');
@@ -110,9 +117,9 @@ export default function Lobby({
   };
 
   return (
-    <div className="min-h-screen flex flex-col px-5 py-6 lg:px-10 lg:py-7 max-w-[1640px] mx-auto">
+    <div className="min-h-[calc(100vh-44px)] flex flex-col px-4 py-4 pb-12 lg:px-8 lg:py-5 max-w-[1640px] mx-auto">
       {/* Header */}
-      <header className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b-2 border-[#d4c5a3]/30">
+      <header className="flex flex-wrap items-center justify-between gap-4 mb-5 pb-3 border-b-2 border-[#d4c5a3]/30">
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 rounded-xl bg-[#d97706] border-[3px] border-[#1a1714] shadow-print-sm flex items-center justify-center">
             <Smartphone className="w-8 h-8 text-[#1a1714]" strokeWidth={2.4} />
@@ -200,98 +207,59 @@ export default function Lobby({
               )}
             </div>
 
-            {/* Card Squadre con spostamento/rimozione giocatori */}
+            {/* Card Squadre con Anagrafica Giocatori dal PC + Telefoni */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {localTeams.map((team, idx) => {
-                const members = allPlayers.filter((p) => p.teamId === team.id);
-                return (
-                  <div
-                    key={team.id}
-                    className="paper-card-soft rounded-xl p-4"
-                    style={{ borderLeftWidth: '8px', borderLeftColor: team.color }}
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <input
-                        type="text"
-                        value={team.name}
-                        maxLength={24}
-                        onChange={(e) => handleTeamNameChange(idx, e.target.value)}
-                        onBlur={() => commitTeamChanges()}
-                        className="w-full bg-transparent font-pub-title font-black text-xl text-[#1a1714] border-b-2 border-[#1a1714]/25 focus:border-[#c83e2b] focus:outline-none pb-0.5"
-                      />
-                      {team.isDummy && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#1a1714] text-[#d97706] font-pub-mono text-[10px] font-bold shrink-0">
-                          <Bot className="w-3 h-3" />
-                          BOT
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Swatch colori */}
-                    <div className="flex items-center gap-2 mb-3.5">
-                      {TEAM_COLOR_PALETTE.map((c) => (
-                        <button
-                          key={c.id}
-                          type="button"
-                          onClick={() => handleTeamColorChange(idx, c.hex)}
-                          className={`w-5 h-5 rounded-full border-2 border-[#1a1714] transition-transform ${
-                            team.color === c.hex
-                              ? 'scale-125 ring-2 ring-[#1a1714] ring-offset-1 ring-offset-[#ebe0c5]'
-                              : 'opacity-75 hover:opacity-100'
-                          }`}
-                          style={{ backgroundColor: c.hex }}
-                          title={c.name}
-                        />
-                      ))}
-                    </div>
-
-                    {/* Giocatori con spostamento e rimozione */}
-                    <div className="min-h-[60px] rounded-lg bg-[#f3e9d2] border-2 border-dashed border-[#1a1714]/30 p-2.5 space-y-2">
-                      {members.length === 0 ? (
-                        <p className="font-pub-mono text-[11px] text-[#1a1714]/55 italic">
-                          In attesa di giocatori via QR...
-                        </p>
-                      ) : (
-                        members.map((player) => (
-                          <div
-                            key={player.id}
-                            className="flex items-center justify-between gap-2 bg-white border border-[#1a1714]/35 rounded-lg px-2.5 py-1.5"
-                          >
-                            <span className="font-pub-mono text-xs font-bold text-[#1a1714] truncate">
-                              {player.nickname}
-                            </span>
-
-                            <div className="flex items-center gap-1 shrink-0">
-                              {localTeams.length > 1 && (
-                                <select
-                                  value={player.teamId}
-                                  onChange={(e) => onMovePlayer(player.id, e.target.value)}
-                                  className="text-[10px] font-pub-mono bg-[#ebe0c5] border border-[#1a1714]/40 rounded px-1.5 py-0.5 text-[#1a1714]"
-                                  title="Sposta in un'altra squadra"
-                                >
-                                  {localTeams.map((opt) => (
-                                    <option key={opt.id} value={opt.id}>
-                                      → {opt.name}
-                                    </option>
-                                  ))}
-                                </select>
-                              )}
-                              <button
-                                type="button"
-                                onClick={() => onRemovePlayer(player.id)}
-                                className="p-1 rounded hover:bg-[#c83e2b] hover:text-[#f3e9d2] text-[#c83e2b] transition"
-                                title="Rimuovi giocatore"
-                              >
-                                <X className="w-3.5 h-3.5" />
-                              </button>
-                            </div>
-                          </div>
-                        ))
-                      )}
-                    </div>
+              {localTeams.map((team, idx) => (
+                <div
+                  key={team.id}
+                  className="paper-card-soft rounded-xl p-4"
+                  style={{ borderLeftWidth: '8px', borderLeftColor: team.color }}
+                >
+                  <div className="flex items-center justify-between gap-2 mb-2.5">
+                    <input
+                      type="text"
+                      value={team.name}
+                      maxLength={24}
+                      onChange={(e) => handleTeamNameChange(idx, e.target.value)}
+                      onBlur={() => commitTeamChanges()}
+                      className="w-full bg-transparent font-pub-title font-black text-xl text-[#1a1714] border-b-2 border-[#1a1714]/25 focus:border-[#c83e2b] focus:outline-none pb-0.5"
+                    />
+                    {team.isDummy && (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#1a1714] text-[#d97706] font-pub-mono text-[10px] font-bold shrink-0">
+                        <Bot className="w-3 h-3" />
+                        BOT
+                      </span>
+                    )}
                   </div>
-                );
-              })}
+
+                  {/* Swatch colori */}
+                  <div className="flex items-center gap-2 mb-3">
+                    {TEAM_COLOR_PALETTE.map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => handleTeamColorChange(idx, c.hex)}
+                        className={`w-5 h-5 rounded-full border-2 border-[#1a1714] transition-transform ${
+                          team.color === c.hex
+                            ? 'scale-125 ring-2 ring-[#1a1714] ring-offset-1 ring-offset-[#ebe0c5]'
+                            : 'opacity-75 hover:opacity-100'
+                        }`}
+                        style={{ backgroundColor: c.hex }}
+                        title={c.name}
+                      />
+                    ))}
+                  </div>
+
+                  {/* Anagrafica Giocatori dal PC + Telefoni Collegati */}
+                  <TeamRosterEditor
+                    team={team}
+                    allTeams={localTeams}
+                    onUpdateRoster={onUpdateRoster}
+                    onMoveDevice={onMovePlayer}
+                    onRemoveDevice={onRemovePlayer}
+                  />
+                </div>
+              ))}
             </div>
           </section>
         </div>
