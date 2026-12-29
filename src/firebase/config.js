@@ -10,13 +10,13 @@ import { getDatabase } from 'firebase/database';
  * Assicurati inoltre di aver attivato "Realtime Database" nel menu Build.
  */
 export const firebaseConfig = {
-  apiKey: 'INSERISCI_LA_TUA_API_KEY',
-  authDomain: 'INSERISCI_IL_TUO_AUTH_DOMAIN',
-  databaseURL: 'https://INSERISCI-IL-TUO-PROGETTO-default-rtdb.europe-west1.firebasedatabase.app',
-  projectId: 'INSERISCI_IL_TUO_PROJECT_ID',
-  storageBucket: 'INSERISCI_IL_TUO_STORAGE_BUCKET',
-  messagingSenderId: 'INSERISCI_IL_TUO_MESSAGING_SENDER_ID',
-  appId: 'INSERISCI_LA_TUA_APP_ID',
+  apiKey: 'AIzaSyCHNbPYLPufh_yi62bZsxo2EfnFZmkAna4',
+  authDomain: 'drunk-game-9e2e0.firebaseapp.com',
+  databaseURL: 'https://drunk-game-9e2e0-default-rtdb.europe-west1.firebasedatabase.app',
+  projectId: 'drunk-game-9e2e0',
+  storageBucket: 'drunk-game-9e2e0.firebasestorage.app',
+  messagingSenderId: '229522182126',
+  appId: '1:229522182126:web:eccac55f41b4bd3f70c8ff',
 };
 
 /**

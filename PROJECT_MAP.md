@@ -12,7 +12,7 @@
 - **Repository GitHub:** https://github.com/tommybiggy/drunk-game.git (branch `main`)
 - **Stack Tecnologico:** Vite 6 + React 19 + Tailwind CSS 3 + Firebase Realtime Database (`firebase`) + `qrcode.react` + `lucide-react`
 - **Routing:** esclusivamente via query string — `/` apre la vista **Host (Proiettore)**, `/?room=CODICE` apre la vista **Player (Smartphone)**. Compatibile sia con Vercel (`vercel.json`) sia con GitHub Pages (`base: './'`).
-- **Sync Fallback Locale:** finché `src/firebase/config.js` contiene le chiavi placeholder, `roomService.js` usa `localStorage` + `BroadcastChannel` + listener in-tab (`localListenersByRoom`) per testare Host + Player Test tra schede dello stesso browser.
+- **Firebase Realtime Database Live:** configurato su progetto reale `drunk-game-9e2e0` (`europe-west1`) in `src/firebase/config.js` (`isFirebaseConfigured === true`, Modalità Demo Locale disattivata).
 
 ---
 
@@ -124,11 +124,11 @@
 
 ## 6. Changelog Recente
 
+- **2026-12-29** — Configurato Firebase Realtime Database reale (`drunk-game-9e2e0`, `europe-west1`) in `src/firebase/config.js`: Modalità Demo Locale disattivata e sync live multi-dispositivo attiva su PC + smartphone.
 - **2026-12-29 (v1.0 Completa)** — Espansi tutti i database JSON a **559 voci totali** (Kahoot 125, Mimo 96, Scarabocchio 96, Holy Sheep 64, Campo Minato 54, Stima 62, Roulette 40, Eventi Barista 22) con `deckManager` persistito in `sessionStorage`, creato motore audio Web Audio (`soundEngine.js`), Regia Automatica 50/50 (`nightDirector.js`), barra proiettore (Audio/Volume, Schermo Intero, 🥂 Mezzanotte) e polish mobile anti-overscroll.
 - **2026-12-29** — Implementate le ultime 2 Sfide Con Telefono (`Scarabocchio sul Tovagliolo` con tela live + 3 sabotaggi e `Bluff da Bancone: Meme 18+` con archivio automatico `src/assets/memes/` + 16 card starter SVG): tutte le 11 prove ora sono `ready`!
 - **2026-12-29** — Salvato URL pubblico Vercel (`https://drunk-game-psi.vercel.app`) in `PROJECT_MAP.md` e `AGENTS.md`.
 - **2026-12-29** — Creati `PROJECT_MAP.md`, `vercel.json`, regole permanenti di deploy automatico in `AGENTS.md` e primo push su GitHub (`main`).
-- **2026-12-29** — Riorganizzato il flusso a Stanza Unica (*1. Collega Dispositivi & Squadre*, `DevicesModal` live non distruttivo), aggiunti `normalizeTeams` + `ErrorBoundary` e risolto il bug di notifica in-tab nel sync locale che bloccava "Avvia Test".
 
 ---
 
