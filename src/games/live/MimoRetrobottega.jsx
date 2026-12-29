@@ -17,6 +17,24 @@ import RankingReview from '../shared/RankingReview';
 const TURN_SECONDS = 60;
 const FREE_PASSES = 2;
 
+const CATEGORY_STYLES = {
+  FILM: { emoji: '🎬', label: 'FILM', color: '#c83e2b' },
+  PERSONAGGIO: { emoji: '👤', label: 'PERSONAGGIO', color: '#1e6f68' },
+  'CANTANTE / MUSICA': { emoji: '🎵', label: 'CANTANTE / MUSICA', color: '#2b4c7e' },
+  AZIONE: { emoji: '⚡', label: 'AZIONE', color: '#d97706' },
+  OGGETTO: { emoji: '📦', label: 'OGGETTO', color: '#7c5a37' },
+  '18+ PICCANTE': { emoji: '🔥', label: '18+ PICCANTE', color: '#9e231b' },
+};
+
+function normalizeMimeItem(item) {
+  if (!item) return { text: 'Mimo del barista', category: 'AZIONE' };
+  if (typeof item === 'string') return { text: item, category: 'AZIONE' };
+  return {
+    text: String(item.text || 'Mimo del barista'),
+    category: String(item.category || 'AZIONE').toUpperCase(),
+  };
+}
+
 function shuffleTeams(teams) {
   const arr = [...teams];
   for (let i = arr.length - 1; i > 0; i -= 1) {
@@ -76,7 +94,7 @@ export default function MimoRetrobottega({
   const [turnIndex, setTurnIndex] = useState(0);
   const [stage, setStage] = useState('setup'); // 'setup' | 'prep' | 'active' | 'turn_done' | 'review'
   const [secondsLeft, setSecondsLeft] = useState(TURN_SECONDS);
-  const [currentPrompt, setCurrentPrompt] = useState('');
+  const [currentPrompt, setCurrentPrompt] = useState({ text: '', category: 'AZIONE' });
   const [turnPoints, setTurnPoints] = useState(0);
   const [passesUsed, setPassesUsed] = useState(0);
   const [passLockLeft, setPassLockLeft] = useState(0);
@@ -96,7 +114,7 @@ export default function MimoRetrobottega({
 
   const drawNextPrompt = () => {
     const next = drawUnique(deckKey, pool);
-    setCurrentPrompt(next || 'Mimo improvvisato dal barista!');
+    setCurrentPrompt(normalizeMimeItem(next));
   };
 
   const startTurn = () => {
@@ -365,9 +383,29 @@ export default function MimoRetrobottega({
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#111915] border-[3px] border-[#1a1714] shadow-print-sm px-6 py-10 sm:py-14 mb-6 min-h-[200px] flex items-center justify-center">
-              <p className="font-pub-title font-black text-3xl sm:text-5xl text-[#f3e9d2] leading-tight">
-                {currentPrompt}
+            <div className="rounded-2xl bg-[#111915] border-[3px] border-[#1a1714] shadow-print-sm px-6 py-8 sm:py-11 mb-6 min-h-[210px] flex flex-col items-center justify-center gap-3">
+              {(() => {
+                const catStyle = CATEGORY_STYLES[currentPrompt.category] || {
+                  emoji: '🎭',
+                  label: currentPrompt.category || 'MIMO',
+                  color: '#d97706',
+                };
+                return (
+                  <>
+                    <span
+                      className="vintage-stamp bg-[#f3e9d2] px-4 py-1 text-sm sm:text-base"
+                      style={{ color: catStyle.color }}
+                    >
+                      {catStyle.emoji} {catStyle.label}
+                    </span>
+                    <div className="font-pub-mono text-[11px] text-[#d4c5a3]">
+                      Puoi dire la categoria a voce prima di mimare!
+                    </div>
+                  </>
+                );
+              })()}
+              <p className="font-pub-title font-black text-4xl sm:text-6xl text-[#f3e9d2] leading-tight mt-1">
+                {currentPrompt.text}
               </p>
             </div>
 

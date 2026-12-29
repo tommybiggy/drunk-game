@@ -7,7 +7,7 @@
 ## 1. Panoramica & Link Live
 
 - **Nome App:** Al Bancone — Party Game 18+ di Capodanno (Host su PC/Proiettore + Player su Smartphone via QR Code)
-- **Versione / Stato:** **v1.0 Completa** — tutte le 11 prove `ready`, 559 voci nei database JSON + 16 card starter SVG, motore audio Web Audio API, Regia Automatica 50/50, Schermo Intero e Conto alla Rovescia Mezzanotte.
+- **Versione / Stato:** **v1.0 Completa** — tutte le 11 prove `ready`, 583 voci nei database JSON + 16 card starter SVG, motore audio Web Audio API, Regia Automatica 50/50, Schermo Intero e Conto alla Rovescia Mezzanotte.
 - **URL Pubblico Vercel:** https://drunk-game-psi.vercel.app
 - **Repository GitHub:** https://github.com/tommybiggy/drunk-game.git (branch `main`)
 - **Stack Tecnologico:** Vite 6 + React 19 + Tailwind CSS 3 + Firebase Realtime Database (`firebase`) + `qrcode.react` + `lucide-react`
@@ -97,8 +97,8 @@
   - `live/` — `CronometroCieco.jsx`, `MimoRetrobottega.jsx`, `TelepatiaHolySheep.jsx`, `CampoMinato.jsx`, `StimaAssurda.jsx`.
   - `intermezzi/` — `ChiOffreDiPiu.jsx`, `RouletteBarista.jsx`.
   - `phone/` — `FreccetteHost.jsx`, `FreccettePlayer.jsx`, `KahootHost.jsx`, `KahootPlayer.jsx`, `ScarabocchioHost.jsx`, `ScarabocchioPlayer.jsx`, `scarabocchioShared.js`, `BluffHost.jsx`, `BluffPlayer.jsx`.
-- **`src/data/` & `src/assets/memes/` (559 voci JSON + 16 card starter SVG):**
-  - `kahoot.json` (**125** domande cultura generale), `mimo.json` (**96** situazioni: 32×3 fasi), `scarabocchio.json` (**96** frasi disegnabili: 32×3 fasi), `holysheep.json` (**64** spunti), `campominato.json` (**54** categorie ampie), `stima.json` (**62** domande numeriche con `funFact`), `roulette.json` (**40** micro-sfide 15s), `eventi.json` (**22** eventi del barista).
+- **`src/data/` & `src/assets/memes/` (583 voci JSON + 16 card starter SVG):**
+  - `kahoot.json` (**125** domande cultura generale), `mimo.json` (**120** voci brevi visive `{ text, category }`: 42 F1 / 42 F2 / 36 F3), `scarabocchio.json` (**96** frasi disegnabili: 32×3 fasi), `holysheep.json` (**64** spunti), `campominato.json` (**54** categorie ampie), `stima.json` (**62** domande numeriche con `funFact`), `roulette.json` (**40** micro-sfide 15s), `eventi.json` (**22** eventi del barista).
   - `bluffStarterCards.js` + `src/assets/memes/` — Loader automatico `import.meta.glob` per immagini meme 18+ (con >=10 custom usa di default solo quelle + toggle starter) + 16 poster trash SVG.
 
 ---
@@ -108,7 +108,7 @@
 | # | ID Esatto | Nome | Categoria | Stato | Note Tecniche |
 | :- | :-- | :-- | :-- | :-- | :-- |
 | 1 | `cronometro-cieco` | Il Cronometro Cieco | `live` | `ready` | Turni dinamici su `maxPlayers` (`Tutti i giocatori` con scarto medio equo vs `Veloce 1 turno`), chiama `[Nome] — [Squadra]`, timer al buio a `3.00s`, Spazio = AVVIA/STOP |
-| 2 | `mimo-retrobottega` | Scena da Retrobottega (Mimo 18+) | `live` | `ready` | 60s/turno, selettore `1 turno` / `Tutti i giocatori`, chiama `Al mimo: [Nome]` dal roster, **96 situazioni** `mimo.json` (`32×3` fasi), 2 passi gratis + cooldown 2s + SFX |
+| 2 | `mimo-retrobottega` | Scena da Retrobottega (Mimo 18+) | `live` | `ready` | 60s/turno, selettore `1 turno` / `Tutti i giocatori`, chiama `Al mimo: [Nome]` dal roster, **120 prove brevi visive** `mimo.json` (`{ text, category }`) con badge categoria stile timbro, 2 passi gratis + cooldown 2s + SFX |
 | 3 | `telepatia-holy-sheep` | Telepatia da Sbronzi (Holy Sheep) | `live` | `ready` | 2 round/squadra, suggerisce a schermo la `Coppia: [Nome 1] & [Nome 2]` ruotata dal roster, **64 spunti** `holysheep.json`, gettoni `+3/+2/+1/0 pt` |
 | 4 | `campo-minato` | Campo Minato al Bancone | `live` | `ready` | 3 round (+ spareggio), **54 categorie** `campominato.json`, timer opzionale 10s, pannello Mina Esplosa + SFX esplosione |
 | 5 | `stima-assurda` | Stima Assurda | `live` | `ready` | 5 domande da **62 voci** `stima.json`, reveal animato + `funFact` + SFX |
@@ -123,11 +123,11 @@
 
 ## 6. Changelog Recente
 
+- **2026-12-29** — Riscritto completamente `src/data/mimo.json` con **120 prove brevi e immediate** (1–4 parole: film famosi, personaggi iconici, azioni da bar e 18+ visivi, `42+42+36`) in formato `{ text, category }` + badge categoria a timbro in `MimoRetrobottega.jsx`.
 - **2026-12-29** — Fix scroll trackpad/rotellina e Fullscreen (`overflow-x: clip`, `:fullscreen { overflow-y: auto }`, rimosso `HostUtilityBar` da PlayerApp, layout Host compattati con `pb-12`), introdotta anagrafica `roster` manuale dal PC (`TeamRosterEditor.jsx`, modalità 1 telefono/squadra con sblocco condiviso *"Passa il telefono a: [Nome]"*) e turni dinamici per giocatori in `CronometroCieco` (scarto medio), `MimoRetrobottega` e `TelepatiaHolySheep`.
 - **2026-12-29** — Configurato Firebase Realtime Database reale (`drunk-game-9e2e0`, `europe-west1`) in `src/firebase/config.js`: Modalità Demo Locale disattivata e sync live multi-dispositivo attiva su PC + smartphone.
 - **2026-12-29 (v1.0 Completa)** — Espansi tutti i database JSON a **559 voci totali** (Kahoot 125, Mimo 96, Scarabocchio 96, Holy Sheep 64, Campo Minato 54, Stima 62, Roulette 40, Eventi Barista 22) con `deckManager` persistito in `sessionStorage`, creato motore audio Web Audio (`soundEngine.js`), Regia Automatica 50/50 (`nightDirector.js`), barra proiettore (Audio/Volume, Schermo Intero, 🥂 Mezzanotte) e polish mobile anti-overscroll.
 - **2026-12-29** — Implementate le ultime 2 Sfide Con Telefono (`Scarabocchio sul Tovagliolo` con tela live + 3 sabotaggi e `Bluff da Bancone: Meme 18+` con archivio automatico `src/assets/memes/` + 16 card starter SVG): tutte le 11 prove ora sono `ready`!
-- **2026-12-29** — Salvato URL pubblico Vercel (`https://drunk-game-psi.vercel.app`) in `PROJECT_MAP.md` e `AGENTS.md`.
 
 ---
 
