@@ -13,5 +13,5 @@
 - **Non spiegare** all'utente come avviare l'applicazione.
 - Controlla se il server di sviluppo Vite è già attivo in background; se non lo è, avvialo direttamente in background (daemon, fuori dalla sandbox su Windows così da essere raggiungibile dal browser) con `npm.cmd run dev -- --host`.
 - Includi **sempre alla fine della risposta** i link cliccabili:
-  - **Sito online Vercel** (appena fornito dall'utente e salvato in `PROJECT_MAP.md`)
-  - **Anteprima locale** (`http://localhost:5173/`) e indirizzo di rete LAN (`--host`) quando utile.
+  - **Sito online Vercel:** https://drunk-game-psi.vercel.app
+  - **Anteprima locale:** `http://localhost:5173/` (e indirizzo di rete LAN `--host` quando utile).

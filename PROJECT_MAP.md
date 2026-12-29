@@ -7,7 +7,7 @@
 ## 1. Panoramica & Link Live
 
 - **Nome App:** Al Bancone — Party Game 18+ di Capodanno (Host su PC/Proiettore + Player su Smartphone via QR Code)
-- **URL Pubblico Vercel:** `https://INSERISCI-URL-VERCEL.vercel.app/` *(placeholder da aggiornare appena collegato Vercel)*
+- **URL Pubblico Vercel:** https://drunk-game-psi.vercel.app
 - **Repository GitHub:** https://github.com/tommybiggy/drunk-game.git (branch `main`)
 - **Stack Tecnologico:** Vite 6 + React 19 + Tailwind CSS 3 + Firebase Realtime Database (`firebase`) + `qrcode.react` + `lucide-react`
 - **Routing:** esclusivamente via query string — `/` apre la vista **Host (Proiettore)**, `/?room=CODICE` apre la vista **Player (Smartphone)**. Compatibile sia con Vercel (`vercel.json`) sia con GitHub Pages (`base: './'`).
@@ -116,11 +116,11 @@
 
 ## 6. Changelog Recente
 
+- **2026-12-29** — Salvato URL pubblico Vercel (`https://drunk-game-psi.vercel.app`) in `PROJECT_MAP.md` e `AGENTS.md`.
 - **2026-12-29** — Creati `PROJECT_MAP.md`, `vercel.json`, regole permanenti di deploy automatico in `AGENTS.md` e primo push su GitHub (`main`).
 - **2026-12-29** — Riorganizzato il flusso a Stanza Unica (*1. Collega Dispositivi & Squadre*, `DevicesModal` live non distruttivo), aggiunti `normalizeTeams` + `ErrorBoundary` e risolto il bug di notifica in-tab nel sync locale che bloccava "Avvia Test".
 - **2026-12-29** — Implementate le prime 2 Sfide Con Telefono (`Freccette con Palloncini` e `Kahoot Infame` con Anomalie Infami, Superpoteri e Domande al Contrario) + `PlayerGameRouter.jsx` e sync `gameState`/`gameActions`.
 - **2026-12-29** — Implementate tutte le 5 Sfide Dal Vivo e i 2 Intermezzi Speciali con 5 database JSON (`src/data/`), `deckManager.js`, `GameRouter.jsx`, `RankingReview.jsx` e `LiveGamePlayerView.jsx`.
-- **2026-12-29** — Restyling completo in stile *Pub Vintage / Carta & Lavagna* (zero glassmorphism, nuove Pinte SVG graduate), creazione `gamesRegistry.js`, Home Page e Modalità Prova (`SandboxHub`).
 
 ---
 
