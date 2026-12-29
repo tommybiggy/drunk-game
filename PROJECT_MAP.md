@@ -90,9 +90,10 @@
   - `shared/RankingReview.jsx`, `shared/LiveGamePlayerView.jsx` — Verifica podio con risoluzione manuale pari merito + schermata telefono live.
   - `live/` — `CronometroCieco.jsx`, `MimoRetrobottega.jsx`, `TelepatiaHolySheep.jsx`, `CampoMinato.jsx`, `StimaAssurda.jsx`.
   - `intermezzi/` — `ChiOffreDiPiu.jsx`, `RouletteBarista.jsx`.
-  - `phone/` — `FreccetteHost.jsx`, `FreccettePlayer.jsx`, `KahootHost.jsx`, `KahootPlayer.jsx`.
-- **`src/data/`:**
-  - `mimo.json`, `holysheep.json`, `campominato.json`, `stima.json`, `roulette.json`, `kahoot.json` — Database JSON separati pescati via `deckManager.js`.
+  - `phone/` — `FreccetteHost.jsx`, `FreccettePlayer.jsx`, `KahootHost.jsx`, `KahootPlayer.jsx`, `ScarabocchioHost.jsx`, `ScarabocchioPlayer.jsx`, `scarabocchioShared.js`, `BluffHost.jsx`, `BluffPlayer.jsx`.
+- **`src/data/` & `src/assets/memes/`:**
+  - `mimo.json`, `holysheep.json`, `campominato.json`, `stima.json`, `roulette.json`, `kahoot.json`, `scarabocchio.json` — Database JSON separati pescati via `deckManager.js`.
+  - `bluffStarterCards.js` + `src/assets/memes/` — Loader automatico `import.meta.glob` per immagini meme 18+ con fallback integrato di 16 poster trash SVG.
 
 ---
 
@@ -109,18 +110,18 @@
 | 7 | `roulette-barista` | La Roulette del Barista | `intermezzo` | `ready` | Scommessa al buio (`10/15 cl`), rullo `roulette.json`, timer 15s, `onCompleteDirectPoints` |
 | 8 | `freccette-palloncini` | Freccette con Palloncini | `phone` | `ready` | Bersaglio Canvas 60fps, mira X→Y anti-doppio-click (`turnStepId`), 5 palloncini Rossi/Neri, Pass Bevuta, 1/3 giri Sandbox |
 | 9 | `kahoot-infame` | Kahoot Infame (`isLongGame: true`) | `phone` | `ready` | 38 domande `kahoot.json`, 1° tocco blocca squadra, Anomalie Infami (~50%), 4 Superpoteri, Domanda al Contrario (F2–F3) |
-| 10 | `scarabocchio-tovagliolo` | Scarabocchio sul Tovagliolo | `phone` | `placeholder` | Apre `GamePlaceholder.jsx` sincronizzato (prossimo step) |
-| 11 | `bluff-bancone` | Bluff da Bancone (Meme 18+) | `phone` | `placeholder` | Apre `GamePlaceholder.jsx` sincronizzato (prossimo step) |
+| 10 | `scarabocchio-tovagliolo` | Scarabocchio sul Tovagliolo | `phone` | `ready` | Tela tovagliolo 4:3 touch (`touch-action: none`, sync throttled 100ms normalizzata 0–1), 39 frasi `scarabocchio.json` (`phase1/2/3`), 3 Sabotaggi live (Vista Sbronza, Inchiostro Invisibile, Tavolo Capovolto) + cassetto Sandbox |
+| 11 | `bluff-bancone` | Bluff da Bancone (Meme 18+) | `phone` | `ready` | Loader automatico `src/assets/memes/` (`import.meta.glob`) + 16 card starter trash SVG (`bluffStarterCards.js`), scelta segreta Vero/Bluff, 30s racconto, voto bloccato 1/squadra (15s), Gran Reveal & penitenza sgamato da tutti |
 
 ---
 
 ## 6. Changelog Recente
 
+- **2026-12-29** — Implementate le ultime 2 Sfide Con Telefono (`Scarabocchio sul Tovagliolo` con tela live + 3 sabotaggi e `Bluff da Bancone: Meme 18+` con archivio automatico `src/assets/memes/` + 16 card starter SVG): tutte le 11 prove ora sono `ready`!
 - **2026-12-29** — Salvato URL pubblico Vercel (`https://drunk-game-psi.vercel.app`) in `PROJECT_MAP.md` e `AGENTS.md`.
 - **2026-12-29** — Creati `PROJECT_MAP.md`, `vercel.json`, regole permanenti di deploy automatico in `AGENTS.md` e primo push su GitHub (`main`).
 - **2026-12-29** — Riorganizzato il flusso a Stanza Unica (*1. Collega Dispositivi & Squadre*, `DevicesModal` live non distruttivo), aggiunti `normalizeTeams` + `ErrorBoundary` e risolto il bug di notifica in-tab nel sync locale che bloccava "Avvia Test".
 - **2026-12-29** — Implementate le prime 2 Sfide Con Telefono (`Freccette con Palloncini` e `Kahoot Infame` con Anomalie Infami, Superpoteri e Domande al Contrario) + `PlayerGameRouter.jsx` e sync `gameState`/`gameActions`.
-- **2026-12-29** — Implementate tutte le 5 Sfide Dal Vivo e i 2 Intermezzi Speciali con 5 database JSON (`src/data/`), `deckManager.js`, `GameRouter.jsx`, `RankingReview.jsx` e `LiveGamePlayerView.jsx`.
 
 ---
 

@@ -9,6 +9,10 @@ import FreccetteHost from '../games/phone/FreccetteHost';
 import FreccettePlayer from '../games/phone/FreccettePlayer';
 import KahootHost from '../games/phone/KahootHost';
 import KahootPlayer from '../games/phone/KahootPlayer';
+import ScarabocchioHost from '../games/phone/ScarabocchioHost';
+import ScarabocchioPlayer from '../games/phone/ScarabocchioPlayer';
+import BluffHost from '../games/phone/BluffHost';
+import BluffPlayer from '../games/phone/BluffPlayer';
 
 /**
  * Registro Centrale di tutte le 11 sfide di "Al Bancone".
@@ -137,7 +141,7 @@ export const GAMES_REGISTRY = [
   },
 
   // =========================================================================
-  // CON TELEFONO (4) — 2 PRONTE, 2 PROSSIMO STEP
+  // CON TELEFONO (4) — TUTTE PRONTE!
   // =========================================================================
   {
     id: 'freccette-palloncini',
@@ -172,26 +176,28 @@ export const GAMES_REGISTRY = [
     name: 'Scarabocchio sul Tovagliolo',
     category: 'phone',
     badge: 'CON TELEFONO',
-    format: '1 telefono/squadra',
-    shortRule: 'Disegna col dito sul telefono mentre gli altri indovinano sul proiettore.',
+    format: '1 disegnatore + sabotaggi',
+    shortRule: 'Disegna in 60s col dito sul tovagliolo mentre gli avversari lanciano sabotaggi live dai loro telefoni!',
     description:
-      'Disegna col dito sul tovagliolo del pub in pochi secondi: il disegno appare live sul proiettore.',
+      'Tela tovagliolo da bar sincronizzata in tempo reale con Vista Sbronza, Inchiostro Invisibile e Tavolo Capovolto.',
     isLongGame: false,
-    status: 'placeholder',
-    component: null,
+    status: 'ready',
+    component: ScarabocchioHost,
+    playerComponent: ScarabocchioPlayer,
   },
   {
     id: 'bluff-bancone',
     name: 'Bluff da Bancone (Meme 18+)',
     category: 'phone',
     badge: 'CON TELEFONO',
-    format: 'Tutti i telefoni',
-    shortRule: 'Scrivi la didascalia più scorretta dal telefono e vota la migliore.',
+    format: 'Narratore + voto squadre',
+    shortRule: 'Ricevi un meme assurdo sul telefono: decidi in segreto se descriverlo davvero o scartarlo e bluffare!',
     description:
-      'Inventa la didascalia più scorretta dal telefono e vota la più geniale sul grande schermo.',
+      'Archivio automatico meme 18+, scelta segreta Vero o Bluff, 30s di racconto dal vivo, voto squadre e gran reveal.',
     isLongGame: false,
-    status: 'placeholder',
-    component: null,
+    status: 'ready',
+    component: BluffHost,
+    playerComponent: BluffPlayer,
   },
 ];
 

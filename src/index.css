@@ -168,3 +168,38 @@
 .vintage-foam {
   animation: foamGentle 3.2s ease-in-out infinite;
 }
+
+/* ============================================================================
+ * SCARABOCCHIO SUL TOVAGLIOLO — TEXTURE TOVAGLIOLO & SABOTAGGIO VISTA SBRONZA
+ * ============================================================================ */
+.pub-napkin {
+  background-color: #fbf5e6;
+  background-image:
+    radial-gradient(rgba(124, 90, 55, 0.08) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n2)' opacity='0.045'/%3E%3C/svg%3E");
+  background-size: 16px 16px, 140px 140px;
+}
+
+@keyframes drunkVisionMain {
+  0%   { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+  20%  { transform: translate(7px, -4px) rotate(2.4deg) scale(1.02); }
+  45%  { transform: translate(-8px, 5px) rotate(-2.8deg) scale(0.99); }
+  70%  { transform: translate(6px, 4px) rotate(2deg) scale(1.025); }
+  100% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+}
+
+@keyframes drunkVisionGhost {
+  0%   { transform: translate(0px, 0px) rotate(0deg); opacity: 0.42; }
+  25%  { transform: translate(-12px, 6px) rotate(-3.2deg); opacity: 0.55; }
+  50%  { transform: translate(13px, -6px) rotate(3.4deg); opacity: 0.38; }
+  75%  { transform: translate(-10px, -5px) rotate(-2.5deg); opacity: 0.52; }
+  100% { transform: translate(0px, 0px) rotate(0deg); opacity: 0.42; }
+}
+
+.drunk-sway-main {
+  animation: drunkVisionMain 1.6s ease-in-out infinite;
+}
+
+.drunk-sway-ghost {
+  animation: drunkVisionGhost 1.35s ease-in-out infinite;
+}
