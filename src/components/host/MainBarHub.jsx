@@ -276,7 +276,7 @@ export default function MainBarHub({
             <div className="absolute bottom-full left-0 mb-3 w-[340px] sm:w-[460px] max-h-[70vh] overflow-y-auto paper-card rounded-2xl p-4 z-40">
               <div className="flex items-center justify-between pb-2.5 mb-3 border-b-2 border-dashed border-[#1a1714]/25">
                 <span className="font-pub-title font-black text-xl text-[#1a1714]">
-                  Menu delle 11 Sfide
+                  Menu delle 10 Sfide
                 </span>
                 <button
                   type="button"

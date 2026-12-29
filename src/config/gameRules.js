@@ -254,7 +254,7 @@ const FORBIDDEN_WORDS = [
 ];
 
 /**
- * Set completo di 22 Eventi Casuali del Barista caricati da `src/data/eventi.json`.
+ * Set completo di 18 Eventi Casuali del Barista (colpi di scena e regole attive) caricati da `src/data/eventi.json`.
  */
 export const BARISTA_EVENTS = eventiData;
 

@@ -4,7 +4,6 @@ import TelepatiaHolySheep from '../games/live/TelepatiaHolySheep';
 import CampoMinato from '../games/live/CampoMinato';
 import StimaAssurda from '../games/live/StimaAssurda';
 import ChiOffreDiPiu from '../games/intermezzi/ChiOffreDiPiu';
-import RouletteBarista from '../games/intermezzi/RouletteBarista';
 import FreccetteHost from '../games/phone/FreccetteHost';
 import FreccettePlayer from '../games/phone/FreccettePlayer';
 import KahootHost from '../games/phone/KahootHost';
@@ -15,7 +14,7 @@ import BluffHost from '../games/phone/BluffHost';
 import BluffPlayer from '../games/phone/BluffPlayer';
 
 /**
- * Registro Centrale di tutte le 11 sfide di "Al Bancone".
+ * Registro Centrale di tutte le 10 sfide di "Al Bancone".
  * Usato sia nel menu "Scegli Sfida" dell'Hub partita normale sia nella Modalità Prova (Sandbox).
  */
 
@@ -34,7 +33,7 @@ export const GAME_CATEGORIES = [
   },
   {
     id: 'intermezzo',
-    title: 'Intermezzi Speciali',
+    title: 'Intermezzo Speciale',
     subtitle: 'Round lampo ad alta tensione con cl diretti sulle pinte',
     badge: 'INTERMEZZO',
   },
@@ -111,7 +110,7 @@ export const GAMES_REGISTRY = [
   },
 
   // =========================================================================
-  // INTERMEZZI SPECIALI (2) — PRONTI!
+  // INTERMEZZO SPECIALE (1) — PRONTO!
   // =========================================================================
   {
     id: 'chi-offre-di-piu',
@@ -125,19 +124,6 @@ export const GAMES_REGISTRY = [
     isLongGame: false,
     status: 'ready',
     component: ChiOffreDiPiu,
-  },
-  {
-    id: 'roulette-barista',
-    name: 'La Roulette del Barista',
-    category: 'intermezzo',
-    badge: 'INTERMEZZO',
-    format: 'Scommessa al buio',
-    shortRule: 'Scommettete al buio 10 o 15 cl prima che giri la roulette, poi superate la micro-sfida in 15 secondi!',
-    description:
-      'Scommessa al buio prima di girare la ruota delle micro-sfide lampo da 15 secondi: vinta o persa subito sulle pinte.',
-    isLongGame: false,
-    status: 'ready',
-    component: RouletteBarista,
   },
 
   // =========================================================================

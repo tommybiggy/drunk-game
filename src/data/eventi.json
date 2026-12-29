@@ -81,17 +81,6 @@
     "actionLabel": "Assegna +15 cl all'ultima squadra"
   },
   {
-    "id": "sguardo_ghiaccio",
-    "title": "Brindisi Sguardo di Ghiaccio",
-    "badge": "DUELLO DI COPPIA",
-    "icon": "Eye",
-    "accent": "#2b4c7e",
-    "description": "Prima del prossimo round fate un brindisi fissando negli occhi il giocatore alla vostra destra senza ridere né distogliere lo sguardo per 10 secondi. Chi cede per primo paga!",
-    "dosageNote": "½ shot / 1 sorso a chi ride o abbassa lo sguardo",
-    "effectType": "social_rule",
-    "actionLabel": null
-  },
-  {
     "id": "happy_hour_spina",
     "title": "Spina Rotta: Schiuma per Tutti!",
     "badge": "BONUS RAPIDO",
@@ -162,17 +151,6 @@
     "actionLabel": "Ruba 10 cl dal 1° all'ultimo"
   },
   {
-    "id": "ultimo_a_terra",
-    "title": "Ultimo con la Mano sul Tavolo!",
-    "badge": "SFIDA LAMPO",
-    "icon": "Hand",
-    "accent": "#d97706",
-    "description": "APPENA L'HOST FINISCE DI LEGGERE QUESTA FRASE: tutti devono appoggiare la fronte (o il mento) sul tavolo! L'ultimo che ci arriva paga pegno subito!",
-    "dosageNote": "1 shot / 2 sorsi all'ultimo giocatore a toccare il tavolo",
-    "effectType": "social_rule",
-    "actionLabel": null
-  },
-  {
     "id": "batteria_bassa",
     "title": "Tassa Batteria Scarica",
     "badge": "CONTROLLO SMARTPHONE",
@@ -180,17 +158,6 @@
     "accent": "#b84a1c",
     "description": "Controllate subito la percentuale di batteria dei vostri telefoni! Chi ha la batteria PIÙ BASSA e chi ce l'ha PIÙ ALTA nella stanza brindano insieme subito!",
     "dosageNote": "½ shot / 1 sorso al telefono più scarico e a quello più carico",
-    "effectType": "social_rule",
-    "actionLabel": null
-  },
-  {
-    "id": "domanda_scomoda",
-    "title": "Confessione al Bancone",
-    "badge": "SFIDA 18+",
-    "icon": "Eye",
-    "accent": "#8b2942",
-    "description": "Ogni squadra sceglie un avversario e gli fa 1 domanda scomoda. Può rispondere sinceramente davanti a tutti... oppure rifiutare e bere subito il doppio!",
-    "dosageNote": "Chi non risponde beve 1 shot / 2 sorsi",
     "effectType": "social_rule",
     "actionLabel": null
   },
@@ -213,17 +180,6 @@
     "accent": "#c83e2b",
     "description": "Chi ha inviato un messaggio WhatsApp (o Instagram) più di recente a qualcuno fuori da questa stanza deve leggerlo ad alta voce oppure bere subito!",
     "dosageNote": "Leggi ad alta voce oppure 1 shot / 2 sorsi",
-    "effectType": "social_rule",
-    "actionLabel": null
-  },
-  {
-    "id": "brindisi_sinistra",
-    "title": "Il Re del Pollice",
-    "badge": "REGOLA LAMPO",
-    "icon": "Hand",
-    "accent": "#1e6f68",
-    "description": "Il giocatore più giovane della squadra ultima diventa il Re del Pollice fino al prossimo evento: quando appoggia il pollice sul bordo del tavolo, tutti devono copiarlo. L'ultimo beve!",
-    "dosageNote": "½ shot / 1 sorso all'ultimo che copia il pollice",
     "effectType": "social_rule",
     "actionLabel": null
   },

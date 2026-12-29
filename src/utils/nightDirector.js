@@ -25,16 +25,18 @@ export function pickRecommendedNextAction(room) {
 
     if (preferIntermezzo) {
       const intermezzi = getGamesByCategory('intermezzo').filter((g) => g.status === 'ready');
-      const minCount = Math.min(...intermezzi.map((g) => Number(playCounts[g.id] || 0)));
-      const freshPool = intermezzi.filter((g) => Number(playCounts[g.id] || 0) === minCount);
-      const picked = freshPool[Math.floor(Math.random() * freshPool.length)] || intermezzi[0];
-      if (picked) {
-        return {
-          kind: 'game',
-          game: picked,
-          slotLabel: 'SLOT SPECIALE • INTERMEZZO',
-          reason: 'Dopo 2–3 sfide principali, tocca a un intermezzo lampo!',
-        };
+      if (intermezzi.length > 0) {
+        const minCount = Math.min(...intermezzi.map((g) => Number(playCounts[g.id] || 0)));
+        const freshPool = intermezzi.filter((g) => Number(playCounts[g.id] || 0) === minCount);
+        const picked = freshPool[Math.floor(Math.random() * freshPool.length)] || intermezzi[0];
+        if (picked) {
+          return {
+            kind: 'game',
+            game: picked,
+            slotLabel: 'SLOT SPECIALE • INTERMEZZO',
+            reason: 'Dopo 2–3 sfide principali, tocca a Chi Offre di Più!',
+          };
+        }
       }
     }
 

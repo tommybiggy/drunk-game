@@ -184,7 +184,7 @@ export default function SandboxHub({
         </div>
       </section>
 
-      {/* Catalogo Completo delle 11 Prove */}
+      {/* Catalogo Completo delle 10 Prove */}
       <div className="space-y-7 pb-8">
         {GAME_CATEGORIES.map((cat) => {
           const CatIcon = CATEGORY_ICONS[cat.id] || Sparkles;

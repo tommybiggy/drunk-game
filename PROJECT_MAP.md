@@ -7,7 +7,7 @@
 ## 1. Panoramica & Link Live
 
 - **Nome App:** Al Bancone — Party Game 18+ di Capodanno (Host su PC/Proiettore + Player su Smartphone via QR Code)
-- **Versione / Stato:** **v1.0 Completa** — tutte le 11 prove `ready`, 583 voci nei database JSON + 16 card starter SVG, motore audio Web Audio API, Regia Automatica 50/50, Schermo Intero e Conto alla Rovescia Mezzanotte.
+- **Versione / Stato:** **v1.0 Completa** — tutte le 10 prove `ready` (4 Con Telefono, 5 Dal Vivo, 1 Intermezzo Speciale), 539 voci nei database JSON + 16 card starter SVG, motore audio Web Audio API, Regia Automatica 50/50, Schermo Intero e Conto alla Rovescia Mezzanotte.
 - **URL Pubblico Vercel:** https://drunk-game-psi.vercel.app
 - **Repository GitHub:** https://github.com/tommybiggy/drunk-game.git (branch `main`)
 - **Stack Tecnologico:** Vite 6 + React 19 + Tailwind CSS 3 + Firebase Realtime Database (`firebase`) + `qrcode.react` + `lucide-react`
@@ -47,14 +47,14 @@
 - **Durata & Pinte Animate SVG:** `1 ora = 100 cl`, `1 ora e 30 = 150 cl`, `2 ore = 200 cl`, `2 ore e 30 = 250 cl`. Al raggiungimento del `100%` scatta `VictoryScreen`. Fasi automatiche sulla `%` della squadra in testa (`0–33%` / `33–66%` / `66–100%`).
 - **Contratto Unico Minigiochi (`GameRouter.jsx`):**
   - `onCompleteRanking(orderedTeamIds, summary)` → assegna punti podio + apre penitenze in Partita Vera; mostra riepilogo + anteprima penitenze con *Rigioca Prova* in Sandbox.
-  - `onCompleteDirectPoints(deltasByTeamId, summary)` → per i 2 Intermezzi, somma/sottrae `cl` direttamente (clamp `>= 0 cl`), nessun podio standard.
+  - `onCompleteDirectPoints(deltasByTeamId, summary)` → per l'Intermezzo Speciale (`Chi Offre di Più`), somma/sottrae `cl` direttamente (clamp `>= 0 cl`), nessun podio standard.
 - **Tabelle Punti Podio:**
   - Standard: 4 squadre `25 / 15 / 5 (+Leggera) / 0 (+Pesante)`; 3 squadre `25 / 12 / 0 (+Pesante)`; 2 squadre `25 / 5 (+Leggera)`.
   - `isLongGame: true` (Kahoot): 4 squadre `35 / 20 / 10 (+Leggera) / 0 (+Pesante)`; 3 squadre `35 / 18 / 0 (+Pesante)`; 2 squadre `35 / 10 (+Leggera)`.
 - **Penitenze Shot / Sorsi (`1 shot = 2 sorsi`, `½ shot = 1 sorso`):**
   - Mostrano sempre entrambe le alternative e 1 bersaglio casuale fra `Tutta la squadra`, `1 giocatore scelto`, `Estratto a sorte: [Nome]`.
   - Escalation: F1 Leggera (`½ shot/1 sorso` squadra | `1 shot/2 sorsi` singolo), F1 Pesante & F2 Leggera (`1/2` | `1½/3`), F2 Pesante & F3 Leggera (`1½/3` | `2/4`), F3 Pesante (`2/4` | `2½/5`).
-- **Eventi Casuali del Barista:** **22 eventi** in `src/data/eventi.json` (caricati in `gameRules.js`, pescati senza ripetizioni via `deckManager.js`, con avviso automatico dopo 2–3 round).
+- **Eventi Casuali del Barista:** **18 eventi** (colpi di scena e regole di gioco) in `src/data/eventi.json` (caricati in `gameRules.js`, pescati senza ripetizioni via `deckManager.js`, con avviso automatico dopo 2–3 round).
 - **Regia Automatica & Capodanno (v1.0):**
   - Pulsante **🎲 PROSSIMA SFIDA CONSIGLIATA** in `MainBarHub` (`src/utils/nightDirector.js`): alterna 50/50 tra Con Telefono e Dal Vivo, non ripete sfide finché non escono tutte, e ogni 2–3 prove principali inserisce uno slot speciale (Intermezzo o Evento del Barista). Badge discreti `Nx` sulle card manuali.
   - Barra superiore sempre visibile sull'Host (`HostUtilityBar.jsx`): **Audio ON/OFF + Volume** (Web Audio API `soundEngine.js`, zero MP3 esterni), **Schermo Intero**, e **🥂 Mezzanotte** (`MidnightOverlay.jsx`, overlay non distruttivo con countdown reale alle `00:00`, *Testa Brindisi!* e fanfara).
@@ -70,7 +70,7 @@
   - `roomService.js` — CRUD stanza, sync real-time (`subscribeToRoom`), podio, punti diretti, penitenze, eventi, manichini, `gameState`/`gameActions` + fallback locale in-tab e cross-tab.
 - **`src/config/`:**
   - `gameRules.js` — Durate, fasi vintage, tabelle podio, matrice penitenze, `rollPenalty`, 8 eventi del barista.
-  - `gamesRegistry.js` — Registro centrale delle 11 prove (metadata, `status`, `component` Host e `playerComponent` Smartphone).
+  - `gamesRegistry.js` — Registro centrale delle 10 prove (metadata, `status`, `component` Host e `playerComponent` Smartphone).
 - **`src/utils/`:**
   - `roomUtils.js` — `normalizeTeams` (unisce `roster` manuale PC + `connectedDevices`, espone `players`, `rosterNames`, `deviceCount`), `normalizePlayers`, `normalizeRosterArray`, `getRealPlayersCount`.
   - `deckManager.js` — Pescaggio casuale senza ripetizioni persistito su `sessionStorage` per tutta la serata (`drawUnique`, `drawMultipleUnique`).
@@ -95,15 +95,15 @@
   - `GameRouter.jsx`, `GamePlaceholder.jsx`, `index.js` — Router unico Host + placeholder per prove non ancora sviluppate.
   - `shared/RankingReview.jsx`, `shared/LiveGamePlayerView.jsx` — Verifica podio con risoluzione manuale pari merito + schermata telefono live.
   - `live/` — `CronometroCieco.jsx`, `MimoRetrobottega.jsx`, `TelepatiaHolySheep.jsx`, `CampoMinato.jsx`, `StimaAssurda.jsx`.
-  - `intermezzi/` — `ChiOffreDiPiu.jsx`, `RouletteBarista.jsx`.
+  - `intermezzi/` — `ChiOffreDiPiu.jsx`.
   - `phone/` — `FreccetteHost.jsx`, `FreccettePlayer.jsx`, `KahootHost.jsx`, `KahootPlayer.jsx`, `ScarabocchioHost.jsx`, `ScarabocchioPlayer.jsx`, `scarabocchioShared.js`, `BluffHost.jsx`, `BluffPlayer.jsx`.
-- **`src/data/` & `src/assets/memes/` (583 voci JSON + 16 card starter SVG):**
-  - `kahoot.json` (**125** domande cultura generale), `mimo.json` (**120** voci brevi visive `{ text, category }`: 42 F1 / 42 F2 / 36 F3), `scarabocchio.json` (**96** frasi disegnabili: 32×3 fasi), `holysheep.json` (**64** spunti), `campominato.json` (**54** categorie ampie), `stima.json` (**62** domande numeriche con `funFact`), `roulette.json` (**40** micro-sfide 15s), `eventi.json` (**22** eventi del barista).
+- **`src/data/` & `src/assets/memes/` (539 voci JSON + 16 card starter SVG):**
+  - `kahoot.json` (**125** domande cultura generale), `mimo.json` (**120** voci brevi visive `{ text, category }`: 42 F1 / 42 F2 / 36 F3), `scarabocchio.json` (**96** frasi disegnabili: 32×3 fasi), `holysheep.json` (**64** spunti), `campominato.json` (**54** categorie ampie), `stima.json` (**62** domande numeriche con `funFact`), `eventi.json` (**18** eventi del barista).
   - `bluffStarterCards.js` + `src/assets/memes/` — Loader automatico `import.meta.glob` per immagini meme 18+ (con >=10 custom usa di default solo quelle + toggle starter) + 16 poster trash SVG.
 
 ---
 
-## 5. Stato dei Minigiochi (11 Prove in `gamesRegistry.js`)
+## 5. Stato dei Minigiochi (10 Prove in `gamesRegistry.js`)
 
 | # | ID Esatto | Nome | Categoria | Stato | Note Tecniche |
 | :- | :-- | :-- | :-- | :-- | :-- |
@@ -112,22 +112,21 @@
 | 3 | `telepatia-holy-sheep` | Telepatia da Sbronzi (Holy Sheep) | `live` | `ready` | 2 round/squadra, suggerisce a schermo la `Coppia: [Nome 1] & [Nome 2]` ruotata dal roster, **64 spunti** `holysheep.json`, gettoni `+3/+2/+1/0 pt` |
 | 4 | `campo-minato` | Campo Minato al Bancone | `live` | `ready` | 3 round (+ spareggio), **54 categorie** `campominato.json`, timer opzionale 10s, pannello Mina Esplosa + SFX esplosione |
 | 5 | `stima-assurda` | Stima Assurda | `live` | `ready` | 5 domande da **62 voci** `stima.json`, reveal animato + `funFact` + SFX |
-| 6 | `chi-offre-di-piu` | Chi Offre di Più | `intermezzo` | `ready` | Canvas 18s procedurale (`-15..+30 cl`, ~32% rischio negativo), asta live, SFX reveal/buzzer, `onCompleteDirectPoints` |
-| 7 | `roulette-barista` | La Roulette del Barista | `intermezzo` | `ready` | Scommessa al buio (`10/15 cl`), rullo **40 micro-sfide** `roulette.json` + SFX ruota, timer 15s, `onCompleteDirectPoints` |
-| 8 | `freccette-palloncini` | Freccette con Palloncini | `phone` | `ready` | Bersaglio Canvas 60fps, mira X→Y anti-doppio-click (`turnStepId`), 5 palloncini Rossi/Neri + SFX lancio/scoppio, Pass Bevuta, 1/3 giri Sandbox |
-| 9 | `kahoot-infame` | Kahoot Infame (`isLongGame: true`) | `phone` | `ready` | **125 domande** `kahoot.json`, 1° tocco blocca squadra, Anomalie Infami (~50%), 4 Superpoteri, Domanda al Contrario (F2–F3) + SFX |
-| 10 | `scarabocchio-tovagliolo` | Scarabocchio sul Tovagliolo | `phone` | `ready` | Tela tovagliolo 4:3 touch (`touch-action: none`, sync throttled 100ms), **96 frasi** `scarabocchio.json` (`32×3` fasi), 3 Sabotaggi live + SFX + cassetto Sandbox |
-| 11 | `bluff-bancone` | Bluff da Bancone (Meme 18+) | `phone` | `ready` | Loader automatico `src/assets/memes/` (`>=10` custom-only + toggle) + 16 poster trash SVG (`bluffStarterCards.js`), Vero/Bluff, 30s racconto, voto 1/squadra (15s), Gran Reveal + SFX |
+| 6 | `chi-offre-di-piu` | Chi Offre di Più | `intermezzo` | `ready` | Unico Intermezzo Speciale: Canvas 18s procedurale (`-15..+30 cl`, ~32% rischio negativo), asta live, SFX reveal/buzzer, `onCompleteDirectPoints` |
+| 7 | `freccette-palloncini` | Freccette con Palloncini | `phone` | `ready` | Bersaglio Canvas 60fps, mira X→Y anti-doppio-click (`turnStepId`), 5 palloncini Rossi/Neri + SFX lancio/scoppio, Pass Bevuta, 1/3 giri Sandbox |
+| 8 | `kahoot-infame` | Kahoot Infame (`isLongGame: true`) | `phone` | `ready` | **125 domande** `kahoot.json`, 1° tocco blocca squadra, Anomalie Infami (~50%), 4 Superpoteri, Domanda al Contrario (F2–F3) + SFX |
+| 9 | `scarabocchio-tovagliolo` | Scarabocchio sul Tovagliolo | `phone` | `ready` | Tela tovagliolo 4:3 touch (`touch-action: none`, sync throttled 100ms), **96 frasi** `scarabocchio.json` (`32×3` fasi), 3 Sabotaggi live + SFX + cassetto Sandbox |
+| 10 | `bluff-bancone` | Bluff da Bancone (Meme 18+) | `phone` | `ready` | Loader automatico `src/assets/memes/` (`>=10` custom-only + toggle) + 16 poster trash SVG (`bluffStarterCards.js`), Vero/Bluff, 30s racconto, voto 1/squadra (15s), Gran Reveal + SFX |
 
 ---
 
 ## 6. Changelog Recente
 
+- **2026-12-29** — Rimossa completamente *La Roulette del Barista* (`RouletteBarista.jsx` e `roulette.json`) e ripuliti 4 eventi fisici/lampo da `eventi.json` (18 colpi di scena/regole): `Chi Offre di Più` resta l'unico Intermezzo Speciale, totale 10 prove.
 - **2026-12-29** — Riscritto completamente `src/data/mimo.json` con **120 prove brevi e immediate** (1–4 parole: film famosi, personaggi iconici, azioni da bar e 18+ visivi, `42+42+36`) in formato `{ text, category }` + badge categoria a timbro in `MimoRetrobottega.jsx`.
 - **2026-12-29** — Fix scroll trackpad/rotellina e Fullscreen (`overflow-x: clip`, `:fullscreen { overflow-y: auto }`, rimosso `HostUtilityBar` da PlayerApp, layout Host compattati con `pb-12`), introdotta anagrafica `roster` manuale dal PC (`TeamRosterEditor.jsx`, modalità 1 telefono/squadra con sblocco condiviso *"Passa il telefono a: [Nome]"*) e turni dinamici per giocatori in `CronometroCieco` (scarto medio), `MimoRetrobottega` e `TelepatiaHolySheep`.
 - **2026-12-29** — Configurato Firebase Realtime Database reale (`drunk-game-9e2e0`, `europe-west1`) in `src/firebase/config.js`: Modalità Demo Locale disattivata e sync live multi-dispositivo attiva su PC + smartphone.
 - **2026-12-29 (v1.0 Completa)** — Espansi tutti i database JSON a **559 voci totali** (Kahoot 125, Mimo 96, Scarabocchio 96, Holy Sheep 64, Campo Minato 54, Stima 62, Roulette 40, Eventi Barista 22) con `deckManager` persistito in `sessionStorage`, creato motore audio Web Audio (`soundEngine.js`), Regia Automatica 50/50 (`nightDirector.js`), barra proiettore (Audio/Volume, Schermo Intero, 🥂 Mezzanotte) e polish mobile anti-overscroll.
-- **2026-12-29** — Implementate le ultime 2 Sfide Con Telefono (`Scarabocchio sul Tovagliolo` con tela live + 3 sabotaggi e `Bluff da Bancone: Meme 18+` con archivio automatico `src/assets/memes/` + 16 card starter SVG): tutte le 11 prove ora sono `ready`!
 
 ---
 
